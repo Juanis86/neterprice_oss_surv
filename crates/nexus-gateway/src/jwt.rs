@@ -169,8 +169,10 @@ mod tests {
     fn test_token_generation_and_verification() {
         let auth = JwtAuth::new("test_secret".to_string(), 3600);
         
-        let token = auth.generate_access_token("admin", "admin").unwrap();
-        let claims = auth.verify_access_token(&token).unwrap();
+        let token = auth.generate_access_token("admin", "admin")
+            .expect("Failed to generate access token in test");
+        let claims = auth.verify_access_token(&token)
+            .expect("Failed to verify access token in test");
         
         assert_eq!(claims.sub, "admin");
         assert_eq!(claims.role, "admin");

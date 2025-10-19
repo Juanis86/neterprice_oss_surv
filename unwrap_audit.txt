@@ -1,0 +1,2 @@
+crates/nexus-gateway/src/jwt.rs:172:        let token = auth.generate_access_token("admin", "admin").unwrap();
+crates/nexus-gateway/src/jwt.rs:173:        let claims = auth.verify_access_token(&token).unwrap();
