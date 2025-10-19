@@ -3,7 +3,7 @@ using Unity.WebRTC;
 using UnityEngine;
 using System.Reflection;
 
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     /// <summary>
     /// Singleton que inicializa y mantiene el loop de actualización de WebRTC.

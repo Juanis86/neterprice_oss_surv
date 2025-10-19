@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Sentinel.UI.Core;
+using Nexus.UI.Core;
 
-namespace Sentinel.UI.Components
+namespace Nexus.UI.Components
 {
     /// <summary>
     /// Componente de tarjeta (card) reutilizable para KPIs y métricas.
@@ -105,9 +105,9 @@ namespace Sentinel.UI.Components
                 titleText.color = new Color(0.8f, 0.85f, 0.9f, 1f);
                 titleText.alignment = TextAlignmentOptions.TopLeft;
                 titleText.text = "KPI Title";
-                if (Sentinel.UI.Core.ThemeManager.Instance != null && Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
+                if (Nexus.UI.Core.ThemeManager.Instance != null && Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
                 {
-                    titleText.font = Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont;
+                    titleText.font = Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont;
                 }
 
                 var titleRect = titleText.rectTransform;
@@ -132,9 +132,9 @@ namespace Sentinel.UI.Components
                 valueText.color = Color.white;
                 valueText.alignment = TextAlignmentOptions.Center;
                 valueText.text = "0";
-                if (Sentinel.UI.Core.ThemeManager.Instance != null && Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
+                if (Nexus.UI.Core.ThemeManager.Instance != null && Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
                 {
-                    valueText.font = Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont;
+                    valueText.font = Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont;
                 }
 
                 var valueRect = valueText.rectTransform;
@@ -156,9 +156,9 @@ namespace Sentinel.UI.Components
                 trendText.color = new Color(0.4f, 0.9f, 0.4f, 1f); // Green default
                 trendText.alignment = TextAlignmentOptions.BottomRight;
                 trendText.text = "+0%";
-                if (Sentinel.UI.Core.ThemeManager.Instance != null && Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
+                if (Nexus.UI.Core.ThemeManager.Instance != null && Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
                 {
-                    trendText.font = Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont;
+                    trendText.font = Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont;
                 }
 
                 var trendRect = trendText.rectTransform;

@@ -9,7 +9,7 @@ using pb = global::Google.Protobuf;
 using pbc = global::Google.Protobuf.Collections;
 using pbr = global::Google.Protobuf.Reflection;
 using scg = global::System.Collections.Generic;
-namespace Sentinel.V1 {
+namespace Nexus.V1 {
 
   /// <summary>Holder for reflection information generated from mapdelta.proto</summary>
   public static partial class MapdeltaReflection {
@@ -51,11 +51,11 @@ namespace Sentinel.V1 {
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.MapDelta), global::Sentinel.V1.MapDelta.Parser, new[]{ "SiteId", "CamId", "Type", "Payload", "Bbox", "Ts", "MapVersion", "Compression" }, new[]{ "Bbox" }, new[]{ typeof(global::Sentinel.V1.MapDelta.Types.DeltaType), typeof(global::Sentinel.V1.MapDelta.Types.Compression) }, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.BBox3D), global::Sentinel.V1.BBox3D.Parser, new[]{ "XMin", "YMin", "ZMin", "XMax", "YMax", "ZMax" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.GroundPlane), global::Sentinel.V1.GroundPlane.Parser, new[]{ "A", "B", "C", "D", "Confidence", "NumPoints" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.SemanticPatch), global::Sentinel.V1.SemanticPatch.Parser, new[]{ "Voxels" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.VoxelUpdate), global::Sentinel.V1.VoxelUpdate.Parser, new[]{ "X", "Y", "Z", "Cls", "Confidence" }, null, new[]{ typeof(global::Sentinel.V1.VoxelUpdate.Types.SemanticClass) }, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.MapDelta), global::Nexus.V1.MapDelta.Parser, new[]{ "SiteId", "CamId", "Type", "Payload", "Bbox", "Ts", "MapVersion", "Compression" }, new[]{ "Bbox" }, new[]{ typeof(global::Nexus.V1.MapDelta.Types.DeltaType), typeof(global::Nexus.V1.MapDelta.Types.Compression) }, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.BBox3D), global::Nexus.V1.BBox3D.Parser, new[]{ "XMin", "YMin", "ZMin", "XMax", "YMax", "ZMax" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.GroundPlane), global::Nexus.V1.GroundPlane.Parser, new[]{ "A", "B", "C", "D", "Confidence", "NumPoints" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.SemanticPatch), global::Nexus.V1.SemanticPatch.Parser, new[]{ "Voxels" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.VoxelUpdate), global::Nexus.V1.VoxelUpdate.Parser, new[]{ "X", "Y", "Z", "Cls", "Confidence" }, null, new[]{ typeof(global::Nexus.V1.VoxelUpdate.Types.SemanticClass) }, null, null)
           }));
     }
     #endregion
@@ -81,7 +81,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.MapdeltaReflection.Descriptor.MessageTypes[0]; }
+      get { return global::Nexus.V1.MapdeltaReflection.Descriptor.MessageTypes[0]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -150,10 +150,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "type" field.</summary>
     public const int TypeFieldNumber = 3;
-    private global::Sentinel.V1.MapDelta.Types.DeltaType type_ = global::Sentinel.V1.MapDelta.Types.DeltaType.TsdfPatch;
+    private global::Nexus.V1.MapDelta.Types.DeltaType type_ = global::Nexus.V1.MapDelta.Types.DeltaType.TsdfPatch;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.MapDelta.Types.DeltaType Type {
+    public global::Nexus.V1.MapDelta.Types.DeltaType Type {
       get { return type_; }
       set {
         type_ = value;
@@ -180,13 +180,13 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "bbox" field.</summary>
     public const int BboxFieldNumber = 5;
-    private global::Sentinel.V1.BBox3D bbox_;
+    private global::Nexus.V1.BBox3D bbox_;
     /// <summary>
     /// Bounding box del delta (metros, coordenadas sitio)
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.BBox3D Bbox {
+    public global::Nexus.V1.BBox3D Bbox {
       get { return bbox_; }
       set {
         bbox_ = value;
@@ -225,10 +225,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "compression" field.</summary>
     public const int CompressionFieldNumber = 8;
-    private global::Sentinel.V1.MapDelta.Types.Compression compression_ = global::Sentinel.V1.MapDelta.Types.Compression.None;
+    private global::Nexus.V1.MapDelta.Types.Compression compression_ = global::Nexus.V1.MapDelta.Types.Compression.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.MapDelta.Types.Compression Compression {
+    public global::Nexus.V1.MapDelta.Types.Compression Compression {
       get { return compression_; }
       set {
         compression_ = value;
@@ -267,12 +267,12 @@ namespace Sentinel.V1 {
       int hash = 1;
       if (SiteId.Length != 0) hash ^= SiteId.GetHashCode();
       if (CamId.Length != 0) hash ^= CamId.GetHashCode();
-      if (Type != global::Sentinel.V1.MapDelta.Types.DeltaType.TsdfPatch) hash ^= Type.GetHashCode();
+      if (Type != global::Nexus.V1.MapDelta.Types.DeltaType.TsdfPatch) hash ^= Type.GetHashCode();
       if (Payload.Length != 0) hash ^= Payload.GetHashCode();
       if (bbox_ != null) hash ^= Bbox.GetHashCode();
       if (ts_ != null) hash ^= Ts.GetHashCode();
       if (MapVersion != 0UL) hash ^= MapVersion.GetHashCode();
-      if (Compression != global::Sentinel.V1.MapDelta.Types.Compression.None) hash ^= Compression.GetHashCode();
+      if (Compression != global::Nexus.V1.MapDelta.Types.Compression.None) hash ^= Compression.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -299,7 +299,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(18);
         output.WriteString(CamId);
       }
-      if (Type != global::Sentinel.V1.MapDelta.Types.DeltaType.TsdfPatch) {
+      if (Type != global::Nexus.V1.MapDelta.Types.DeltaType.TsdfPatch) {
         output.WriteRawTag(24);
         output.WriteEnum((int) Type);
       }
@@ -319,7 +319,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(56);
         output.WriteUInt64(MapVersion);
       }
-      if (Compression != global::Sentinel.V1.MapDelta.Types.Compression.None) {
+      if (Compression != global::Nexus.V1.MapDelta.Types.Compression.None) {
         output.WriteRawTag(64);
         output.WriteEnum((int) Compression);
       }
@@ -341,7 +341,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(18);
         output.WriteString(CamId);
       }
-      if (Type != global::Sentinel.V1.MapDelta.Types.DeltaType.TsdfPatch) {
+      if (Type != global::Nexus.V1.MapDelta.Types.DeltaType.TsdfPatch) {
         output.WriteRawTag(24);
         output.WriteEnum((int) Type);
       }
@@ -361,7 +361,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(56);
         output.WriteUInt64(MapVersion);
       }
-      if (Compression != global::Sentinel.V1.MapDelta.Types.Compression.None) {
+      if (Compression != global::Nexus.V1.MapDelta.Types.Compression.None) {
         output.WriteRawTag(64);
         output.WriteEnum((int) Compression);
       }
@@ -381,7 +381,7 @@ namespace Sentinel.V1 {
       if (CamId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(CamId);
       }
-      if (Type != global::Sentinel.V1.MapDelta.Types.DeltaType.TsdfPatch) {
+      if (Type != global::Nexus.V1.MapDelta.Types.DeltaType.TsdfPatch) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Type);
       }
       if (Payload.Length != 0) {
@@ -396,7 +396,7 @@ namespace Sentinel.V1 {
       if (MapVersion != 0UL) {
         size += 1 + pb::CodedOutputStream.ComputeUInt64Size(MapVersion);
       }
-      if (Compression != global::Sentinel.V1.MapDelta.Types.Compression.None) {
+      if (Compression != global::Nexus.V1.MapDelta.Types.Compression.None) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Compression);
       }
       if (_unknownFields != null) {
@@ -417,7 +417,7 @@ namespace Sentinel.V1 {
       if (other.CamId.Length != 0) {
         CamId = other.CamId;
       }
-      if (other.Type != global::Sentinel.V1.MapDelta.Types.DeltaType.TsdfPatch) {
+      if (other.Type != global::Nexus.V1.MapDelta.Types.DeltaType.TsdfPatch) {
         Type = other.Type;
       }
       if (other.Payload.Length != 0) {
@@ -425,7 +425,7 @@ namespace Sentinel.V1 {
       }
       if (other.bbox_ != null) {
         if (bbox_ == null) {
-          Bbox = new global::Sentinel.V1.BBox3D();
+          Bbox = new global::Nexus.V1.BBox3D();
         }
         Bbox.MergeFrom(other.Bbox);
       }
@@ -438,7 +438,7 @@ namespace Sentinel.V1 {
       if (other.MapVersion != 0UL) {
         MapVersion = other.MapVersion;
       }
-      if (other.Compression != global::Sentinel.V1.MapDelta.Types.Compression.None) {
+      if (other.Compression != global::Nexus.V1.MapDelta.Types.Compression.None) {
         Compression = other.Compression;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -465,7 +465,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 24: {
-            Type = (global::Sentinel.V1.MapDelta.Types.DeltaType) input.ReadEnum();
+            Type = (global::Nexus.V1.MapDelta.Types.DeltaType) input.ReadEnum();
             break;
           }
           case 34: {
@@ -474,7 +474,7 @@ namespace Sentinel.V1 {
           }
           case 42: {
             if (bbox_ == null) {
-              Bbox = new global::Sentinel.V1.BBox3D();
+              Bbox = new global::Nexus.V1.BBox3D();
             }
             input.ReadMessage(Bbox);
             break;
@@ -491,7 +491,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 64: {
-            Compression = (global::Sentinel.V1.MapDelta.Types.Compression) input.ReadEnum();
+            Compression = (global::Nexus.V1.MapDelta.Types.Compression) input.ReadEnum();
             break;
           }
         }
@@ -518,7 +518,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 24: {
-            Type = (global::Sentinel.V1.MapDelta.Types.DeltaType) input.ReadEnum();
+            Type = (global::Nexus.V1.MapDelta.Types.DeltaType) input.ReadEnum();
             break;
           }
           case 34: {
@@ -527,7 +527,7 @@ namespace Sentinel.V1 {
           }
           case 42: {
             if (bbox_ == null) {
-              Bbox = new global::Sentinel.V1.BBox3D();
+              Bbox = new global::Nexus.V1.BBox3D();
             }
             input.ReadMessage(Bbox);
             break;
@@ -544,7 +544,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 64: {
-            Compression = (global::Sentinel.V1.MapDelta.Types.Compression) input.ReadEnum();
+            Compression = (global::Nexus.V1.MapDelta.Types.Compression) input.ReadEnum();
             break;
           }
         }
@@ -614,7 +614,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.MapdeltaReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Nexus.V1.MapdeltaReflection.Descriptor.MessageTypes[1]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -991,7 +991,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.MapdeltaReflection.Descriptor.MessageTypes[2]; }
+      get { return global::Nexus.V1.MapdeltaReflection.Descriptor.MessageTypes[2]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1377,7 +1377,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.MapdeltaReflection.Descriptor.MessageTypes[3]; }
+      get { return global::Nexus.V1.MapdeltaReflection.Descriptor.MessageTypes[3]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1409,15 +1409,15 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "voxels" field.</summary>
     public const int VoxelsFieldNumber = 1;
-    private static readonly pb::FieldCodec<global::Sentinel.V1.VoxelUpdate> _repeated_voxels_codec
-        = pb::FieldCodec.ForMessage(10, global::Sentinel.V1.VoxelUpdate.Parser);
-    private readonly pbc::RepeatedField<global::Sentinel.V1.VoxelUpdate> voxels_ = new pbc::RepeatedField<global::Sentinel.V1.VoxelUpdate>();
+    private static readonly pb::FieldCodec<global::Nexus.V1.VoxelUpdate> _repeated_voxels_codec
+        = pb::FieldCodec.ForMessage(10, global::Nexus.V1.VoxelUpdate.Parser);
+    private readonly pbc::RepeatedField<global::Nexus.V1.VoxelUpdate> voxels_ = new pbc::RepeatedField<global::Nexus.V1.VoxelUpdate>();
     /// <summary>
     /// Voxel updates
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::Sentinel.V1.VoxelUpdate> Voxels {
+    public pbc::RepeatedField<global::Nexus.V1.VoxelUpdate> Voxels {
       get { return voxels_; }
     }
 
@@ -1558,7 +1558,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.MapdeltaReflection.Descriptor.MessageTypes[4]; }
+      get { return global::Nexus.V1.MapdeltaReflection.Descriptor.MessageTypes[4]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1633,10 +1633,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "cls" field.</summary>
     public const int ClsFieldNumber = 4;
-    private global::Sentinel.V1.VoxelUpdate.Types.SemanticClass cls_ = global::Sentinel.V1.VoxelUpdate.Types.SemanticClass.Unknown;
+    private global::Nexus.V1.VoxelUpdate.Types.SemanticClass cls_ = global::Nexus.V1.VoxelUpdate.Types.SemanticClass.Unknown;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.VoxelUpdate.Types.SemanticClass Cls {
+    public global::Nexus.V1.VoxelUpdate.Types.SemanticClass Cls {
       get { return cls_; }
       set {
         cls_ = value;
@@ -1688,7 +1688,7 @@ namespace Sentinel.V1 {
       if (X != 0) hash ^= X.GetHashCode();
       if (Y != 0) hash ^= Y.GetHashCode();
       if (Z != 0) hash ^= Z.GetHashCode();
-      if (Cls != global::Sentinel.V1.VoxelUpdate.Types.SemanticClass.Unknown) hash ^= Cls.GetHashCode();
+      if (Cls != global::Nexus.V1.VoxelUpdate.Types.SemanticClass.Unknown) hash ^= Cls.GetHashCode();
       if (Confidence != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(Confidence);
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -1720,7 +1720,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(24);
         output.WriteInt32(Z);
       }
-      if (Cls != global::Sentinel.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
+      if (Cls != global::Nexus.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
         output.WriteRawTag(32);
         output.WriteEnum((int) Cls);
       }
@@ -1750,7 +1750,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(24);
         output.WriteInt32(Z);
       }
-      if (Cls != global::Sentinel.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
+      if (Cls != global::Nexus.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
         output.WriteRawTag(32);
         output.WriteEnum((int) Cls);
       }
@@ -1777,7 +1777,7 @@ namespace Sentinel.V1 {
       if (Z != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(Z);
       }
-      if (Cls != global::Sentinel.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
+      if (Cls != global::Nexus.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Cls);
       }
       if (Confidence != 0F) {
@@ -1804,7 +1804,7 @@ namespace Sentinel.V1 {
       if (other.Z != 0) {
         Z = other.Z;
       }
-      if (other.Cls != global::Sentinel.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
+      if (other.Cls != global::Nexus.V1.VoxelUpdate.Types.SemanticClass.Unknown) {
         Cls = other.Cls;
       }
       if (other.Confidence != 0F) {
@@ -1838,7 +1838,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 32: {
-            Cls = (global::Sentinel.V1.VoxelUpdate.Types.SemanticClass) input.ReadEnum();
+            Cls = (global::Nexus.V1.VoxelUpdate.Types.SemanticClass) input.ReadEnum();
             break;
           }
           case 45: {
@@ -1873,7 +1873,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 32: {
-            Cls = (global::Sentinel.V1.VoxelUpdate.Types.SemanticClass) input.ReadEnum();
+            Cls = (global::Nexus.V1.VoxelUpdate.Types.SemanticClass) input.ReadEnum();
             break;
           }
           case 45: {

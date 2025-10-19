@@ -9,7 +9,7 @@ using pb = global::Google.Protobuf;
 using pbc = global::Google.Protobuf.Collections;
 using pbr = global::Google.Protobuf.Reflection;
 using scg = global::System.Collections.Generic;
-namespace Sentinel.V1 {
+namespace Nexus.V1 {
 
   /// <summary>Holder for reflection information generated from health.proto</summary>
   public static partial class HealthReflection {
@@ -48,8 +48,8 @@ namespace Sentinel.V1 {
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.Health), global::Sentinel.V1.Health.Parser, new[]{ "NodeId", "NodeType", "Status", "Ts", "UptimeSecs", "Metrics", "Metadata", "Version" }, null, new[]{ typeof(global::Sentinel.V1.Health.Types.NodeType), typeof(global::Sentinel.V1.Health.Types.Status) }, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.NodeRegistry), global::Sentinel.V1.NodeRegistry.Parser, new[]{ "NodeId", "NodeType", "Endpoint", "Capabilities", "RegisteredAt", "LastSeen" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.Health), global::Nexus.V1.Health.Parser, new[]{ "NodeId", "NodeType", "Status", "Ts", "UptimeSecs", "Metrics", "Metadata", "Version" }, null, new[]{ typeof(global::Nexus.V1.Health.Types.NodeType), typeof(global::Nexus.V1.Health.Types.Status) }, null, new pbr::GeneratedClrTypeInfo[] { null, null, }),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.NodeRegistry), global::Nexus.V1.NodeRegistry.Parser, new[]{ "NodeId", "NodeType", "Endpoint", "Capabilities", "RegisteredAt", "LastSeen" }, null, null, null, null)
           }));
     }
     #endregion
@@ -74,7 +74,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.HealthReflection.Descriptor.MessageTypes[0]; }
+      get { return global::Nexus.V1.HealthReflection.Descriptor.MessageTypes[0]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -128,10 +128,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "node_type" field.</summary>
     public const int NodeTypeFieldNumber = 2;
-    private global::Sentinel.V1.Health.Types.NodeType nodeType_ = global::Sentinel.V1.Health.Types.NodeType.HailoInfer;
+    private global::Nexus.V1.Health.Types.NodeType nodeType_ = global::Nexus.V1.Health.Types.NodeType.HailoInfer;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.Health.Types.NodeType NodeType {
+    public global::Nexus.V1.Health.Types.NodeType NodeType {
       get { return nodeType_; }
       set {
         nodeType_ = value;
@@ -140,10 +140,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "status" field.</summary>
     public const int StatusFieldNumber = 3;
-    private global::Sentinel.V1.Health.Types.Status status_ = global::Sentinel.V1.Health.Types.Status.Healthy;
+    private global::Nexus.V1.Health.Types.Status status_ = global::Nexus.V1.Health.Types.Status.Healthy;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.Health.Types.Status Status {
+    public global::Nexus.V1.Health.Types.Status Status {
       get { return status_; }
       set {
         status_ = value;
@@ -254,8 +254,8 @@ namespace Sentinel.V1 {
     public override int GetHashCode() {
       int hash = 1;
       if (NodeId.Length != 0) hash ^= NodeId.GetHashCode();
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) hash ^= NodeType.GetHashCode();
-      if (Status != global::Sentinel.V1.Health.Types.Status.Healthy) hash ^= Status.GetHashCode();
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) hash ^= NodeType.GetHashCode();
+      if (Status != global::Nexus.V1.Health.Types.Status.Healthy) hash ^= Status.GetHashCode();
       if (ts_ != null) hash ^= Ts.GetHashCode();
       if (UptimeSecs != 0UL) hash ^= UptimeSecs.GetHashCode();
       hash ^= Metrics.GetHashCode();
@@ -283,11 +283,11 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(NodeId);
       }
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         output.WriteRawTag(16);
         output.WriteEnum((int) NodeType);
       }
-      if (Status != global::Sentinel.V1.Health.Types.Status.Healthy) {
+      if (Status != global::Nexus.V1.Health.Types.Status.Healthy) {
         output.WriteRawTag(24);
         output.WriteEnum((int) Status);
       }
@@ -319,11 +319,11 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(NodeId);
       }
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         output.WriteRawTag(16);
         output.WriteEnum((int) NodeType);
       }
-      if (Status != global::Sentinel.V1.Health.Types.Status.Healthy) {
+      if (Status != global::Nexus.V1.Health.Types.Status.Healthy) {
         output.WriteRawTag(24);
         output.WriteEnum((int) Status);
       }
@@ -354,10 +354,10 @@ namespace Sentinel.V1 {
       if (NodeId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(NodeId);
       }
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) NodeType);
       }
-      if (Status != global::Sentinel.V1.Health.Types.Status.Healthy) {
+      if (Status != global::Nexus.V1.Health.Types.Status.Healthy) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Status);
       }
       if (ts_ != null) {
@@ -386,10 +386,10 @@ namespace Sentinel.V1 {
       if (other.NodeId.Length != 0) {
         NodeId = other.NodeId;
       }
-      if (other.NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (other.NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         NodeType = other.NodeType;
       }
-      if (other.Status != global::Sentinel.V1.Health.Types.Status.Healthy) {
+      if (other.Status != global::Nexus.V1.Health.Types.Status.Healthy) {
         Status = other.Status;
       }
       if (other.ts_ != null) {
@@ -426,11 +426,11 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            NodeType = (global::Sentinel.V1.Health.Types.NodeType) input.ReadEnum();
+            NodeType = (global::Nexus.V1.Health.Types.NodeType) input.ReadEnum();
             break;
           }
           case 24: {
-            Status = (global::Sentinel.V1.Health.Types.Status) input.ReadEnum();
+            Status = (global::Nexus.V1.Health.Types.Status) input.ReadEnum();
             break;
           }
           case 34: {
@@ -476,11 +476,11 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            NodeType = (global::Sentinel.V1.Health.Types.NodeType) input.ReadEnum();
+            NodeType = (global::Nexus.V1.Health.Types.NodeType) input.ReadEnum();
             break;
           }
           case 24: {
-            Status = (global::Sentinel.V1.Health.Types.Status) input.ReadEnum();
+            Status = (global::Nexus.V1.Health.Types.Status) input.ReadEnum();
             break;
           }
           case 34: {
@@ -562,7 +562,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.HealthReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Nexus.V1.HealthReflection.Descriptor.MessageTypes[1]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -614,13 +614,13 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "node_type" field.</summary>
     public const int NodeTypeFieldNumber = 2;
-    private global::Sentinel.V1.Health.Types.NodeType nodeType_ = global::Sentinel.V1.Health.Types.NodeType.HailoInfer;
+    private global::Nexus.V1.Health.Types.NodeType nodeType_ = global::Nexus.V1.Health.Types.NodeType.HailoInfer;
     /// <summary>
     /// Tipo
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.Health.Types.NodeType NodeType {
+    public global::Nexus.V1.Health.Types.NodeType NodeType {
       get { return nodeType_; }
       set {
         nodeType_ = value;
@@ -715,7 +715,7 @@ namespace Sentinel.V1 {
     public override int GetHashCode() {
       int hash = 1;
       if (NodeId.Length != 0) hash ^= NodeId.GetHashCode();
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) hash ^= NodeType.GetHashCode();
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) hash ^= NodeType.GetHashCode();
       if (Endpoint.Length != 0) hash ^= Endpoint.GetHashCode();
       hash ^= capabilities_.GetHashCode();
       if (registeredAt_ != null) hash ^= RegisteredAt.GetHashCode();
@@ -742,7 +742,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(NodeId);
       }
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         output.WriteRawTag(16);
         output.WriteEnum((int) NodeType);
       }
@@ -773,7 +773,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(NodeId);
       }
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         output.WriteRawTag(16);
         output.WriteEnum((int) NodeType);
       }
@@ -803,7 +803,7 @@ namespace Sentinel.V1 {
       if (NodeId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(NodeId);
       }
-      if (NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) NodeType);
       }
       if (Endpoint.Length != 0) {
@@ -831,7 +831,7 @@ namespace Sentinel.V1 {
       if (other.NodeId.Length != 0) {
         NodeId = other.NodeId;
       }
-      if (other.NodeType != global::Sentinel.V1.Health.Types.NodeType.HailoInfer) {
+      if (other.NodeType != global::Nexus.V1.Health.Types.NodeType.HailoInfer) {
         NodeType = other.NodeType;
       }
       if (other.Endpoint.Length != 0) {
@@ -870,7 +870,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            NodeType = (global::Sentinel.V1.Health.Types.NodeType) input.ReadEnum();
+            NodeType = (global::Nexus.V1.Health.Types.NodeType) input.ReadEnum();
             break;
           }
           case 26: {
@@ -915,7 +915,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            NodeType = (global::Sentinel.V1.Health.Types.NodeType) input.ReadEnum();
+            NodeType = (global::Nexus.V1.Health.Types.NodeType) input.ReadEnum();
             break;
           }
           case 26: {

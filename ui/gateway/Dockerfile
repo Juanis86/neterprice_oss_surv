@@ -1,40 +1,33 @@
-# Multi-stage build para UI Gateway
-
-FROM golang:1.21-alpine AS builder
+FROM python:3.11-slim
 
 WORKDIR /app
 
-# Archivos de módulo
-COPY ui/gateway/go.mod ui/gateway/go.sum* ./
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
 
-# Módulo local de contratos (Protobuf)
-COPY contracts/gen/go /contracts/gen/go
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Dependencias
-RUN go mod download
+# Copy application code
+COPY auth.py .
+COPY nexus_gateway.py .
 
-# Código fuente
-COPY ui/gateway/*.go ./
+# Environment variables with defaults
+ENV NATS_URL=nats://nats:4222
+ENV REDIS_URL=redis://redis:6379
+ENV WS_PORT=8765
+ENV HTTP_PORT=8766
+ENV JWT_SECRET=""
 
-# Build
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o ui-gateway .
-
-# Runtime stage
-FROM alpine:latest
-
-RUN apk --no-cache add ca-certificates
-
-WORKDIR /root/
-
-# Binary
-COPY --from=builder /app/ui-gateway .
-
-# Exponer puertos
-EXPOSE 8765
+# Expose ports
+EXPOSE 8765 8766
 
 # Health check
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost:8765/health || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8766/health')" || exit 1
 
-# Run
-CMD ["./ui-gateway"]
+# Run the gateway
+CMD ["python", "-u", "nexus_gateway.py"]

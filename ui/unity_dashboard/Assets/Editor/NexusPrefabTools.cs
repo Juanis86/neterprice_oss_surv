@@ -2,12 +2,12 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Sentinel.UI.Components;
-using Sentinel.UI.Core;
+using Nexus.UI.Components;
+using Nexus.UI.Core;
 
-public static class SentinelPrefabTools
+public static class NexusPrefabTools
 {
-    [MenuItem("Tools/Sentinel/Create VideoTile Prefab")] 
+    [MenuItem("Tools/NEXUS/Create VideoTile Prefab")] 
     public static void CreateVideoTilePrefab()
     {
         // Ensure folders

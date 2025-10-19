@@ -1,6 +1,6 @@
-using Sentinel.UI.Models;
+using Nexus.UI.Models;
 
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     /// <summary>
     /// Contrato para pantallas que consumen detecciones en tiempo real

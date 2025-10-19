@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Sentinel.UI.Models;
+using Nexus.UI.Models;
 
-namespace Sentinel.UI.Components
+namespace Nexus.UI.Components
 {
     /// <summary>
     /// Controlador para un tile de video con overlays de detecciones.
@@ -180,7 +180,7 @@ namespace Sentinel.UI.Components
         /// <summary>
         /// Agrega una detección efímera y la muestra durante ttlSec.
         /// </summary>
-        public void ShowDetection(Sentinel.UI.Models.DetectionModel detection, float ttlSec = 0.7f)
+        public void ShowDetection(Nexus.UI.Models.DetectionModel detection, float ttlSec = 0.7f)
         {
             if (detection == null) return;
             var td = new TimedDetection { det = detection, expiresAt = Time.time + Mathf.Max(0.05f, ttlSec) };
@@ -238,9 +238,9 @@ namespace Sentinel.UI.Components
             labelText.fontSizeMax = 16;
             labelText.color = Color.white;
             labelText.alignment = TextAlignmentOptions.TopLeft;
-            if (Sentinel.UI.Core.ThemeManager.Instance != null && Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
+            if (Nexus.UI.Core.ThemeManager.Instance != null && Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
             {
-                labelText.font = Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont;
+                labelText.font = Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont;
             }
 
             var labelRect = labelGO.GetComponent<RectTransform>();
@@ -306,9 +306,9 @@ namespace Sentinel.UI.Components
                 labelText.fontSizeMax = 20;
                 labelText.color = Color.white;
                 labelText.alignment = TextAlignmentOptions.Left;
-                if (Sentinel.UI.Core.ThemeManager.Instance != null && Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
+                if (Nexus.UI.Core.ThemeManager.Instance != null && Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
                 {
-                    labelText.font = Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont;
+                    labelText.font = Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont;
                 }
 
                 var labelRect = labelText.rectTransform;
@@ -526,9 +526,9 @@ namespace Sentinel.UI.Components
             _statusText.enableAutoSizing = true;
             _statusText.fontSizeMin = 14;
             _statusText.fontSizeMax = 28;
-            if (Sentinel.UI.Core.ThemeManager.Instance != null && Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
+            if (Nexus.UI.Core.ThemeManager.Instance != null && Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont != null)
             {
-                _statusText.font = Sentinel.UI.Core.ThemeManager.Instance.DefaultTMPFont;
+                _statusText.font = Nexus.UI.Core.ThemeManager.Instance.DefaultTMPFont;
             }
 
             var textRect = _statusText.rectTransform;

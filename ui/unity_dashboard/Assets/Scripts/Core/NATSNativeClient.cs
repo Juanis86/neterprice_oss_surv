@@ -5,9 +5,9 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
-using Sentinel.UI.Models;
+using Nexus.UI.Models;
 
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     /// <summary>
     /// Cliente NATS nativo para recibir eventos de detección en tiempo real.

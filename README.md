@@ -1,23 +1,54 @@
-# 🛡️ SENTINEL - Autonomous Surveillance System
+# 🔷 NEXUS Corp
+## Security Operating System
 
-**Next-Generation Edge-First Surveillance with NATS + Protobuf**
+**Vigilancia Inteligente Edge-First para Escala Multi-Sitio**
 
-[![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
-[![Status](https://img.shields.io/badge/status-Production%20Ready-green.svg)](#features)
-[![Arch](https://img.shields.io/badge/arch-Edge--First%20+%20NATS-blue.svg)](#architecture)
-[![Code](https://img.shields.io/badge/code-7200%2B%20lines-blue.svg)](#statistics)
+[![License](https://img.shields.io/badge/license-Proprietary-blue.svg)](LICENSE)
+[![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
+[![Go](https://img.shields.io/badge/go-1.21+-00ADD8.svg)](https://golang.org/)
+[![Python](https://img.shields.io/badge/python-3.11+-3776AB.svg)](https://www.python.org/)
+[![Unity](https://img.shields.io/badge/unity-2022.3-000000.svg)](https://unity.com/)
 
 ---
 
-## 🎯 Overview
+## 🎯 ¿Qué es NEXUS?
 
-Sentinel is an autonomous surveillance system built on a modern edge-first architecture:
+**NEXUS Security OS** es un sistema operativo de seguridad de última generación diseñado para **despliegues multi-escala**:
 
-- **🔹 Edge-First**: AI inference at the edge (Hailo-8, Jetson)
-- **🔹 NATS Messaging**: High-performance event streaming with JetStream
-- **🔹 Protobuf Contracts**: Strongly-typed cross-language messaging
-- **🔹 3D Spatial Awareness**: Real-world tracking with Kalman filters
-- **🔹 Autonomous Operation**: Local decision-making without cloud dependency
+- 🏦 **Barrio/Banco**: 10-50 cámaras (single node)
+- 🎪 **Eventos**: 50-200 cámaras temporales (portable cluster)
+- 🏛️ **Municipio**: 200-2,000 cámaras (multi-node distributed)
+- 🌎 **Provincia**: 2,000-20,000 cámaras (federated datacenters)
+
+### 🔑 Características Principales
+
+✅ **Edge-First Architecture**
+- Procesamiento en tiempo real (<200ms latencia)
+- Detección AI local con YOLOv8
+- Streaming sub-segundo con WebRTC
+
+✅ **Multi-Protocolo Ingestion**
+- RTSP (cámaras fijas)
+- SRT (drones y móviles)
+- WebRTC WHIP (streaming móvil)
+- ONVIF PTZ (control de cámaras)
+- MAVLink (telemetría de drones)
+
+✅ **Alert Engine Inteligente**
+- Detección de proximidad espacial (O(T) spatial hashing)
+- Pattern matching (loitering, velocidad anómala, agrupaciones)
+- Correlación multi-cámara (tracking across FOVs)
+
+✅ **Decision Engine HITL**
+- Human-in-the-Loop workflow
+- Confidence calibration (Platt scaling)
+- SOP playbooks para respuestas automatizadas
+
+✅ **Unity 3D Dashboard**
+- 5+ pantallas operacionales
+- WebRTC video streaming
+- Mapa interactivo con FOVs
+- Multi-operador con roles
 
 ---
 
@@ -582,5 +613,12 @@ Built with:
 
 ---
 
-**Status:** Production-Ready v1.0
-**Last Updated:** 2025-10-17
+**NEXUS Corp** - *Vigilancia Inteligente Edge-First*
+
+🔒 **Seguro** | 🚀 **Escalable** | 🧠 **Inteligente**
+
+---
+
+Ver también:
+- [NEXUS_ROADMAP_TO_PRODUCTION.md](NEXUS_ROADMAP_TO_PRODUCTION.md) - Roadmap completo 16 semanas
+- [Documentación Técnica](docs/) - Guías de implementación

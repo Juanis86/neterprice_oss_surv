@@ -9,7 +9,7 @@ using pb = global::Google.Protobuf;
 using pbc = global::Google.Protobuf.Collections;
 using pbr = global::Google.Protobuf.Reflection;
 using scg = global::System.Collections.Generic;
-namespace Sentinel.V1 {
+namespace Nexus.V1 {
 
   /// <summary>Holder for reflection information generated from track3d.proto</summary>
   public static partial class Track3DReflection {
@@ -45,10 +45,10 @@ namespace Sentinel.V1 {
             "bmZpcm1lZF9jb3VudBgEIAEoDUImWiRnaXRodWIuY29tL3NlbnRpbmVsL2Nv",
             "bnRyYWN0cy9nZW4vZ29iBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Sentinel.V1.FrameKeyReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Nexus.V1.FrameKeyReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.Track3D), global::Sentinel.V1.Track3D.Parser, new[]{ "Key", "TrackId", "Cls", "X", "Y", "Z", "Vx", "Vy", "Vz", "PosCov", "ReidSim", "ReidFeature", "BboxX", "BboxY", "BboxW", "BboxH", "Conf", "Status", "Age", "Hits", "TimeSinceUpdate", "OnGround", "DistToGround", "Attrs" }, new[]{ "ReidSim", "OnGround", "DistToGround" }, new[]{ typeof(global::Sentinel.V1.Track3D.Types.TrackStatus) }, null, new pbr::GeneratedClrTypeInfo[] { null, }),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.BatchTracks), global::Sentinel.V1.BatchTracks.Parser, new[]{ "Key", "Tracks", "TotalCount", "ConfirmedCount" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.Track3D), global::Nexus.V1.Track3D.Parser, new[]{ "Key", "TrackId", "Cls", "X", "Y", "Z", "Vx", "Vy", "Vz", "PosCov", "ReidSim", "ReidFeature", "BboxX", "BboxY", "BboxW", "BboxH", "Conf", "Status", "Age", "Hits", "TimeSinceUpdate", "OnGround", "DistToGround", "Attrs" }, new[]{ "ReidSim", "OnGround", "DistToGround" }, new[]{ typeof(global::Nexus.V1.Track3D.Types.TrackStatus) }, null, new pbr::GeneratedClrTypeInfo[] { null, }),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.BatchTracks), global::Nexus.V1.BatchTracks.Parser, new[]{ "Key", "Tracks", "TotalCount", "ConfirmedCount" }, null, null, null, null)
           }));
     }
     #endregion
@@ -75,7 +75,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.Track3DReflection.Descriptor.MessageTypes[0]; }
+      get { return global::Nexus.V1.Track3DReflection.Descriptor.MessageTypes[0]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -131,13 +131,13 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "key" field.</summary>
     public const int KeyFieldNumber = 1;
-    private global::Sentinel.V1.FrameKey key_;
+    private global::Nexus.V1.FrameKey key_;
     /// <summary>
     /// Identificador del frame
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.FrameKey Key {
+    public global::Nexus.V1.FrameKey Key {
       get { return key_; }
       set {
         key_ = value;
@@ -377,10 +377,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "status" field.</summary>
     public const int StatusFieldNumber = 18;
-    private global::Sentinel.V1.Track3D.Types.TrackStatus status_ = global::Sentinel.V1.Track3D.Types.TrackStatus.Tentative;
+    private global::Nexus.V1.Track3D.Types.TrackStatus status_ = global::Nexus.V1.Track3D.Types.TrackStatus.Tentative;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.Track3D.Types.TrackStatus Status {
+    public global::Nexus.V1.Track3D.Types.TrackStatus Status {
       get { return status_; }
       set {
         status_ = value;
@@ -562,7 +562,7 @@ namespace Sentinel.V1 {
       if (BboxW != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(BboxW);
       if (BboxH != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(BboxH);
       if (Conf != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(Conf);
-      if (Status != global::Sentinel.V1.Track3D.Types.TrackStatus.Tentative) hash ^= Status.GetHashCode();
+      if (Status != global::Nexus.V1.Track3D.Types.TrackStatus.Tentative) hash ^= Status.GetHashCode();
       if (Age != 0) hash ^= Age.GetHashCode();
       if (Hits != 0) hash ^= Hits.GetHashCode();
       if (TimeSinceUpdate != 0) hash ^= TimeSinceUpdate.GetHashCode();
@@ -649,7 +649,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(141, 1);
         output.WriteFloat(Conf);
       }
-      if (Status != global::Sentinel.V1.Track3D.Types.TrackStatus.Tentative) {
+      if (Status != global::Nexus.V1.Track3D.Types.TrackStatus.Tentative) {
         output.WriteRawTag(144, 1);
         output.WriteEnum((int) Status);
       }
@@ -746,7 +746,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(141, 1);
         output.WriteFloat(Conf);
       }
-      if (Status != global::Sentinel.V1.Track3D.Types.TrackStatus.Tentative) {
+      if (Status != global::Nexus.V1.Track3D.Types.TrackStatus.Tentative) {
         output.WriteRawTag(144, 1);
         output.WriteEnum((int) Status);
       }
@@ -828,7 +828,7 @@ namespace Sentinel.V1 {
       if (Conf != 0F) {
         size += 2 + 4;
       }
-      if (Status != global::Sentinel.V1.Track3D.Types.TrackStatus.Tentative) {
+      if (Status != global::Nexus.V1.Track3D.Types.TrackStatus.Tentative) {
         size += 2 + pb::CodedOutputStream.ComputeEnumSize((int) Status);
       }
       if (Age != 0) {
@@ -861,7 +861,7 @@ namespace Sentinel.V1 {
       }
       if (other.key_ != null) {
         if (key_ == null) {
-          Key = new global::Sentinel.V1.FrameKey();
+          Key = new global::Nexus.V1.FrameKey();
         }
         Key.MergeFrom(other.Key);
       }
@@ -909,7 +909,7 @@ namespace Sentinel.V1 {
       if (other.Conf != 0F) {
         Conf = other.Conf;
       }
-      if (other.Status != global::Sentinel.V1.Track3D.Types.TrackStatus.Tentative) {
+      if (other.Status != global::Nexus.V1.Track3D.Types.TrackStatus.Tentative) {
         Status = other.Status;
       }
       if (other.Age != 0) {
@@ -945,7 +945,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;
@@ -1017,7 +1017,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 144: {
-            Status = (global::Sentinel.V1.Track3D.Types.TrackStatus) input.ReadEnum();
+            Status = (global::Nexus.V1.Track3D.Types.TrackStatus) input.ReadEnum();
             break;
           }
           case 152: {
@@ -1061,7 +1061,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;
@@ -1133,7 +1133,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 144: {
-            Status = (global::Sentinel.V1.Track3D.Types.TrackStatus) input.ReadEnum();
+            Status = (global::Nexus.V1.Track3D.Types.TrackStatus) input.ReadEnum();
             break;
           }
           case 152: {
@@ -1210,7 +1210,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.Track3DReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Nexus.V1.Track3DReflection.Descriptor.MessageTypes[1]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -1245,10 +1245,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "key" field.</summary>
     public const int KeyFieldNumber = 1;
-    private global::Sentinel.V1.FrameKey key_;
+    private global::Nexus.V1.FrameKey key_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.FrameKey Key {
+    public global::Nexus.V1.FrameKey Key {
       get { return key_; }
       set {
         key_ = value;
@@ -1257,12 +1257,12 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "tracks" field.</summary>
     public const int TracksFieldNumber = 2;
-    private static readonly pb::FieldCodec<global::Sentinel.V1.Track3D> _repeated_tracks_codec
-        = pb::FieldCodec.ForMessage(18, global::Sentinel.V1.Track3D.Parser);
-    private readonly pbc::RepeatedField<global::Sentinel.V1.Track3D> tracks_ = new pbc::RepeatedField<global::Sentinel.V1.Track3D>();
+    private static readonly pb::FieldCodec<global::Nexus.V1.Track3D> _repeated_tracks_codec
+        = pb::FieldCodec.ForMessage(18, global::Nexus.V1.Track3D.Parser);
+    private readonly pbc::RepeatedField<global::Nexus.V1.Track3D> tracks_ = new pbc::RepeatedField<global::Nexus.V1.Track3D>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::Sentinel.V1.Track3D> Tracks {
+    public pbc::RepeatedField<global::Nexus.V1.Track3D> Tracks {
       get { return tracks_; }
     }
 
@@ -1408,7 +1408,7 @@ namespace Sentinel.V1 {
       }
       if (other.key_ != null) {
         if (key_ == null) {
-          Key = new global::Sentinel.V1.FrameKey();
+          Key = new global::Nexus.V1.FrameKey();
         }
         Key.MergeFrom(other.Key);
       }
@@ -1436,7 +1436,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;
@@ -1470,7 +1470,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;

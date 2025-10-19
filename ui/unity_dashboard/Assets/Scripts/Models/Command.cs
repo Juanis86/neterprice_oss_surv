@@ -9,7 +9,7 @@ using pb = global::Google.Protobuf;
 using pbc = global::Google.Protobuf.Collections;
 using pbr = global::Google.Protobuf.Reflection;
 using scg = global::System.Collections.Generic;
-namespace Sentinel.V1 {
+namespace Nexus.V1 {
 
   /// <summary>Holder for reflection information generated from command.proto</summary>
   public static partial class CommandReflection {
@@ -48,8 +48,8 @@ namespace Sentinel.V1 {
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.TimestampReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.Command), global::Sentinel.V1.Command.Parser, new[]{ "CmdId", "Type", "Params", "Priority", "CreatedAt", "TimeoutSecs", "IssuedBy" }, new[]{ "TimeoutSecs" }, new[]{ typeof(global::Sentinel.V1.Command.Types.CommandType), typeof(global::Sentinel.V1.Command.Types.Priority) }, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.CommandResponse), global::Sentinel.V1.CommandResponse.Parser, new[]{ "CmdId", "Status", "Result", "Error", "Ts" }, new[]{ "Error" }, new[]{ typeof(global::Sentinel.V1.CommandResponse.Types.Status) }, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.Command), global::Nexus.V1.Command.Parser, new[]{ "CmdId", "Type", "Params", "Priority", "CreatedAt", "TimeoutSecs", "IssuedBy" }, new[]{ "TimeoutSecs" }, new[]{ typeof(global::Nexus.V1.Command.Types.CommandType), typeof(global::Nexus.V1.Command.Types.Priority) }, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.CommandResponse), global::Nexus.V1.CommandResponse.Parser, new[]{ "CmdId", "Status", "Result", "Error", "Ts" }, new[]{ "Error" }, new[]{ typeof(global::Nexus.V1.CommandResponse.Types.Status) }, null, null)
           }));
     }
     #endregion
@@ -77,7 +77,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.CommandReflection.Descriptor.MessageTypes[0]; }
+      get { return global::Nexus.V1.CommandReflection.Descriptor.MessageTypes[0]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -131,10 +131,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "type" field.</summary>
     public const int TypeFieldNumber = 2;
-    private global::Sentinel.V1.Command.Types.CommandType type_ = global::Sentinel.V1.Command.Types.CommandType.EdgeStart;
+    private global::Nexus.V1.Command.Types.CommandType type_ = global::Nexus.V1.Command.Types.CommandType.EdgeStart;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.Command.Types.CommandType Type {
+    public global::Nexus.V1.Command.Types.CommandType Type {
       get { return type_; }
       set {
         type_ = value;
@@ -158,10 +158,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "priority" field.</summary>
     public const int PriorityFieldNumber = 4;
-    private global::Sentinel.V1.Command.Types.Priority priority_ = global::Sentinel.V1.Command.Types.Priority.Low;
+    private global::Nexus.V1.Command.Types.Priority priority_ = global::Nexus.V1.Command.Types.Priority.Low;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.Command.Types.Priority Priority {
+    public global::Nexus.V1.Command.Types.Priority Priority {
       get { return priority_; }
       set {
         priority_ = value;
@@ -256,9 +256,9 @@ namespace Sentinel.V1 {
     public override int GetHashCode() {
       int hash = 1;
       if (CmdId.Length != 0) hash ^= CmdId.GetHashCode();
-      if (Type != global::Sentinel.V1.Command.Types.CommandType.EdgeStart) hash ^= Type.GetHashCode();
+      if (Type != global::Nexus.V1.Command.Types.CommandType.EdgeStart) hash ^= Type.GetHashCode();
       if (Params.Length != 0) hash ^= Params.GetHashCode();
-      if (Priority != global::Sentinel.V1.Command.Types.Priority.Low) hash ^= Priority.GetHashCode();
+      if (Priority != global::Nexus.V1.Command.Types.Priority.Low) hash ^= Priority.GetHashCode();
       if (createdAt_ != null) hash ^= CreatedAt.GetHashCode();
       if (HasTimeoutSecs) hash ^= TimeoutSecs.GetHashCode();
       if (IssuedBy.Length != 0) hash ^= IssuedBy.GetHashCode();
@@ -284,7 +284,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(CmdId);
       }
-      if (Type != global::Sentinel.V1.Command.Types.CommandType.EdgeStart) {
+      if (Type != global::Nexus.V1.Command.Types.CommandType.EdgeStart) {
         output.WriteRawTag(16);
         output.WriteEnum((int) Type);
       }
@@ -292,7 +292,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(26);
         output.WriteString(Params);
       }
-      if (Priority != global::Sentinel.V1.Command.Types.Priority.Low) {
+      if (Priority != global::Nexus.V1.Command.Types.Priority.Low) {
         output.WriteRawTag(32);
         output.WriteEnum((int) Priority);
       }
@@ -322,7 +322,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(CmdId);
       }
-      if (Type != global::Sentinel.V1.Command.Types.CommandType.EdgeStart) {
+      if (Type != global::Nexus.V1.Command.Types.CommandType.EdgeStart) {
         output.WriteRawTag(16);
         output.WriteEnum((int) Type);
       }
@@ -330,7 +330,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(26);
         output.WriteString(Params);
       }
-      if (Priority != global::Sentinel.V1.Command.Types.Priority.Low) {
+      if (Priority != global::Nexus.V1.Command.Types.Priority.Low) {
         output.WriteRawTag(32);
         output.WriteEnum((int) Priority);
       }
@@ -359,13 +359,13 @@ namespace Sentinel.V1 {
       if (CmdId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(CmdId);
       }
-      if (Type != global::Sentinel.V1.Command.Types.CommandType.EdgeStart) {
+      if (Type != global::Nexus.V1.Command.Types.CommandType.EdgeStart) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Type);
       }
       if (Params.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Params);
       }
-      if (Priority != global::Sentinel.V1.Command.Types.Priority.Low) {
+      if (Priority != global::Nexus.V1.Command.Types.Priority.Low) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Priority);
       }
       if (createdAt_ != null) {
@@ -392,13 +392,13 @@ namespace Sentinel.V1 {
       if (other.CmdId.Length != 0) {
         CmdId = other.CmdId;
       }
-      if (other.Type != global::Sentinel.V1.Command.Types.CommandType.EdgeStart) {
+      if (other.Type != global::Nexus.V1.Command.Types.CommandType.EdgeStart) {
         Type = other.Type;
       }
       if (other.Params.Length != 0) {
         Params = other.Params;
       }
-      if (other.Priority != global::Sentinel.V1.Command.Types.Priority.Low) {
+      if (other.Priority != global::Nexus.V1.Command.Types.Priority.Low) {
         Priority = other.Priority;
       }
       if (other.createdAt_ != null) {
@@ -433,7 +433,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            Type = (global::Sentinel.V1.Command.Types.CommandType) input.ReadEnum();
+            Type = (global::Nexus.V1.Command.Types.CommandType) input.ReadEnum();
             break;
           }
           case 26: {
@@ -441,7 +441,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 32: {
-            Priority = (global::Sentinel.V1.Command.Types.Priority) input.ReadEnum();
+            Priority = (global::Nexus.V1.Command.Types.Priority) input.ReadEnum();
             break;
           }
           case 42: {
@@ -479,7 +479,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            Type = (global::Sentinel.V1.Command.Types.CommandType) input.ReadEnum();
+            Type = (global::Nexus.V1.Command.Types.CommandType) input.ReadEnum();
             break;
           }
           case 26: {
@@ -487,7 +487,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 32: {
-            Priority = (global::Sentinel.V1.Command.Types.Priority) input.ReadEnum();
+            Priority = (global::Nexus.V1.Command.Types.Priority) input.ReadEnum();
             break;
           }
           case 42: {
@@ -577,7 +577,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.CommandReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Nexus.V1.CommandReflection.Descriptor.MessageTypes[1]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -628,10 +628,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "status" field.</summary>
     public const int StatusFieldNumber = 2;
-    private global::Sentinel.V1.CommandResponse.Types.Status status_ = global::Sentinel.V1.CommandResponse.Types.Status.Accepted;
+    private global::Nexus.V1.CommandResponse.Types.Status status_ = global::Nexus.V1.CommandResponse.Types.Status.Accepted;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.CommandResponse.Types.Status Status {
+    public global::Nexus.V1.CommandResponse.Types.Status Status {
       get { return status_; }
       set {
         status_ = value;
@@ -723,7 +723,7 @@ namespace Sentinel.V1 {
     public override int GetHashCode() {
       int hash = 1;
       if (CmdId.Length != 0) hash ^= CmdId.GetHashCode();
-      if (Status != global::Sentinel.V1.CommandResponse.Types.Status.Accepted) hash ^= Status.GetHashCode();
+      if (Status != global::Nexus.V1.CommandResponse.Types.Status.Accepted) hash ^= Status.GetHashCode();
       if (Result.Length != 0) hash ^= Result.GetHashCode();
       if (HasError) hash ^= Error.GetHashCode();
       if (ts_ != null) hash ^= Ts.GetHashCode();
@@ -749,7 +749,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(CmdId);
       }
-      if (Status != global::Sentinel.V1.CommandResponse.Types.Status.Accepted) {
+      if (Status != global::Nexus.V1.CommandResponse.Types.Status.Accepted) {
         output.WriteRawTag(16);
         output.WriteEnum((int) Status);
       }
@@ -779,7 +779,7 @@ namespace Sentinel.V1 {
         output.WriteRawTag(10);
         output.WriteString(CmdId);
       }
-      if (Status != global::Sentinel.V1.CommandResponse.Types.Status.Accepted) {
+      if (Status != global::Nexus.V1.CommandResponse.Types.Status.Accepted) {
         output.WriteRawTag(16);
         output.WriteEnum((int) Status);
       }
@@ -808,7 +808,7 @@ namespace Sentinel.V1 {
       if (CmdId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(CmdId);
       }
-      if (Status != global::Sentinel.V1.CommandResponse.Types.Status.Accepted) {
+      if (Status != global::Nexus.V1.CommandResponse.Types.Status.Accepted) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Status);
       }
       if (Result.Length != 0) {
@@ -835,7 +835,7 @@ namespace Sentinel.V1 {
       if (other.CmdId.Length != 0) {
         CmdId = other.CmdId;
       }
-      if (other.Status != global::Sentinel.V1.CommandResponse.Types.Status.Accepted) {
+      if (other.Status != global::Nexus.V1.CommandResponse.Types.Status.Accepted) {
         Status = other.Status;
       }
       if (other.Result.Length != 0) {
@@ -870,7 +870,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            Status = (global::Sentinel.V1.CommandResponse.Types.Status) input.ReadEnum();
+            Status = (global::Nexus.V1.CommandResponse.Types.Status) input.ReadEnum();
             break;
           }
           case 26: {
@@ -908,7 +908,7 @@ namespace Sentinel.V1 {
             break;
           }
           case 16: {
-            Status = (global::Sentinel.V1.CommandResponse.Types.Status) input.ReadEnum();
+            Status = (global::Nexus.V1.CommandResponse.Types.Status) input.ReadEnum();
             break;
           }
           case 26: {

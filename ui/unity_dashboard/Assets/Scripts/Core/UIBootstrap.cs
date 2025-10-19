@@ -1,13 +1,13 @@
 using System;
 using System.Threading.Tasks;
 using UnityEngine;
-using Sentinel.UI.Services;
-using Sentinel.UI.Utils;
+using Nexus.UI.Services;
+using Nexus.UI.Utils;
 
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     /// <summary>
-    /// Bootstrap principal del dashboard Sentinel.
+    /// Bootstrap principal del NEXUS Control Center.
     ///
     /// Responsabilidades:
     /// 1. Inicializar servicios core (MainThreadDispatcher, NatsWsClient, GrpcApiClient)
@@ -101,7 +101,7 @@ namespace Sentinel.UI.Core
 
             if (verboseLogging)
             {
-                Debug.Log("🚀 UIBootstrap: Iniciando dashboard Sentinel...");
+                Debug.Log("🚀 UIBootstrap: Iniciando NEXUS Control Center...");
             }
         }
 
@@ -248,23 +248,23 @@ namespace Sentinel.UI.Core
             }
 
             // Suscripción a detecciones (todas las cámaras)
-            await _natsClient.Subscribe<global::Sentinel.V1.Detection>("events.detection.>", OnDetectionReceived);
+            await _natsClient.Subscribe<global::Nexus.V1.Detection>("events.detection.>", OnDetectionReceived);
 
             // Suscripción a alertas
-            await _natsClient.Subscribe<global::Sentinel.V1.Alert>("events.alert.>", OnAlertReceived);
+            await _natsClient.Subscribe<global::Nexus.V1.Alert>("events.alert.>", OnAlertReceived);
 
             // Suscripción a tracks 3D
-            await _natsClient.Subscribe<global::Sentinel.V1.Track3D>("events.track.>", OnTrackReceived);
+            await _natsClient.Subscribe<global::Nexus.V1.Track3D>("events.track.>", OnTrackReceived);
 
             // Suscripción a health updates
-            await _natsClient.Subscribe<global::Sentinel.V1.Health>("events.health.>", OnHealthReceived);
+            await _natsClient.Subscribe<global::Nexus.V1.Health>("events.health.>", OnHealthReceived);
 
             Debug.Log("✅ Suscripciones NATS activas");
         }
 
         #region Event Handlers
 
-        private void OnDetectionReceived(global::Sentinel.V1.Detection detection)
+        private void OnDetectionReceived(global::Nexus.V1.Detection detection)
         {
             if (verboseLogging && UnityEngine.Random.value < 0.01f) // Log 1% para no spammear
             {
@@ -275,14 +275,14 @@ namespace Sentinel.UI.Core
             _screenManager?.OnDetectionReceived(detection);
         }
 
-        private void OnAlertReceived(global::Sentinel.V1.Alert alert)
+        private void OnAlertReceived(global::Nexus.V1.Alert alert)
         {
             Debug.Log($"🚨 Alert: {alert.Type} severity={alert.Severity:F2} (cam: {alert.Key?.CamId})");
 
             _screenManager?.OnAlertReceived(alert);
         }
 
-        private void OnTrackReceived(global::Sentinel.V1.Track3D track)
+        private void OnTrackReceived(global::Nexus.V1.Track3D track)
         {
             if (verboseLogging && UnityEngine.Random.value < 0.05f) // Log 5%
             {
@@ -292,7 +292,7 @@ namespace Sentinel.UI.Core
             _screenManager?.OnTrackReceived(track);
         }
 
-        private void OnHealthReceived(global::Sentinel.V1.Health health)
+        private void OnHealthReceived(global::Nexus.V1.Health health)
         {
             if (verboseLogging)
             {
@@ -330,11 +330,11 @@ namespace Sentinel.UI.Core
             bgImage.rectTransform.anchorMax = Vector2.one;
             bgImage.rectTransform.sizeDelta = Vector2.zero;
 
-            // Texto "SENTINEL"
+            // Texto "NEXUS"
             var textGO = new GameObject("Text");
             textGO.transform.SetParent(_splashGO.transform, false);
             var text = textGO.AddComponent<UnityEngine.UI.Text>();
-            text.text = "SENTINEL\nDASHBOARD";
+            text.text = "NEXUS Corp\nCONTROL CENTER";
             // Unity 2022.3+ usa LegacyRuntime.ttf en lugar de LegacyRuntime.ttf
             text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.fontSize = 64;

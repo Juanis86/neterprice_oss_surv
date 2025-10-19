@@ -3,14 +3,14 @@ using UnityEditor;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
-namespace Sentinel.UI.Editor
+namespace Nexus.UI.Editor
 {
     public class SceneSetup
     {
         [MenuItem("Sentinel/Setup Scene")]
         public static void SetupDashboardScene()
         {
-            Debug.Log("🔧 Setting up Sentinel Dashboard scene...");
+            Debug.Log("🔧 Setting up NEXUS Control Center scene...");
 
             // 1. Ensure EventSystem exists
             EventSystem eventSystem = GameObject.FindObjectOfType<EventSystem>();
@@ -62,7 +62,7 @@ namespace Sentinel.UI.Editor
             if (existing == null)
             {
                 GameObject bootstrapGo = new GameObject("UIBootstrap");
-                var bootstrap = bootstrapGo.AddComponent<Sentinel.UI.Core.UIBootstrap>();
+                var bootstrap = bootstrapGo.AddComponent<Nexus.UI.Core.UIBootstrap>();
 
                 // Set default values
                 bootstrap.natsWsUrl = "ws://localhost:8765/ws";

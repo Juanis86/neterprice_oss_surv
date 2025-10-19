@@ -7,9 +7,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using Newtonsoft.Json;
-using Sentinel.UI.Utils;
+using Nexus.UI.Utils;
 
-namespace Sentinel.UI.Services
+namespace Nexus.UI.Services
 {
     /// <summary>
     /// Cliente WebSocket robusto para conexión con NATS via gateway.
