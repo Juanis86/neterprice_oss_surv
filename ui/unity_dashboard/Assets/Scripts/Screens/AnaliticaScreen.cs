@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Sentinel.UI.Core;
-using Sentinel.UI.Components;
-using Sentinel.UI.Models;
+using Nexus.UI.Core;
+using Nexus.UI.Components;
+using Nexus.UI.Models;
 
-namespace Sentinel.UI.Screens
+namespace Nexus.UI.Screens
 {
     /// <summary>
     /// Pantalla de Analítica en tiempo real (sin mocks):
@@ -245,7 +245,7 @@ namespace Sentinel.UI.Screens
             _detections.Add((now, detection.Class ?? "unknown", detection.CameraId ?? ""));
         }
 
-        public void OnAlertReceived(global::Sentinel.V1.Alert alert)
+        public void OnAlertReceived(global::Nexus.V1.Alert alert)
         {
             if (alert?.CreatedAt != null)
             {
@@ -261,7 +261,7 @@ namespace Sentinel.UI.Screens
             }
         }
 
-        public void OnHealthReceived(global::Sentinel.V1.Health health)
+        public void OnHealthReceived(global::Nexus.V1.Health health)
         {
             if (health?.Metrics != null && health.Metrics.ContainsKey("latency_ms"))
             {

@@ -5,9 +5,9 @@ using System.Text;
 using Unity.WebRTC;
 using UnityEngine;
 using UnityEngine.UI;
-using Sentinel.UI.Core;
+using Nexus.UI.Core;
 
-namespace Sentinel.UI.Components
+namespace Nexus.UI.Components
 {
     /// <summary>
     /// Recibe stream WebRTC y lo muestra en un RawImage.

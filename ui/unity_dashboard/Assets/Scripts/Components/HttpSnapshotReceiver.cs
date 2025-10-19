@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
 
-namespace Sentinel.UI.Components
+namespace Nexus.UI.Components
 {
     /// <summary>
     /// Recibe frames JPEG del Video Compositor Service vía HTTP polling.

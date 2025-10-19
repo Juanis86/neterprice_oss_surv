@@ -9,7 +9,7 @@ using pb = global::Google.Protobuf;
 using pbc = global::Google.Protobuf.Collections;
 using pbr = global::Google.Protobuf.Reflection;
 using scg = global::System.Collections.Generic;
-namespace Sentinel.V1 {
+namespace Nexus.V1 {
 
   /// <summary>Holder for reflection information generated from detection.proto</summary>
   public static partial class DetectionReflection {
@@ -39,10 +39,10 @@ namespace Sentinel.V1 {
             "aW9ucxgCIAMoCzIWLnNlbnRpbmVsLnYxLkRldGVjdGlvbhITCgt0b3RhbF9j",
             "b3VudBgDIAEoDRILCgNmcHMYBCABKAJiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::Sentinel.V1.FrameKeyReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::Nexus.V1.FrameKeyReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.Detection), global::Sentinel.V1.Detection.Parser, new[]{ "Key", "DetectionId", "Cls", "Conf", "X", "Y", "W", "H", "X3D", "Y3D", "Z3D", "WidthM", "HeightM", "DepthM", "Attrs" }, new[]{ "X3D", "Y3D", "Z3D", "WidthM", "HeightM", "DepthM" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.BatchDetections), global::Sentinel.V1.BatchDetections.Parser, new[]{ "Key", "Detections", "TotalCount", "Fps" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.Detection), global::Nexus.V1.Detection.Parser, new[]{ "Key", "DetectionId", "Cls", "Conf", "X", "Y", "W", "H", "X3D", "Y3D", "Z3D", "WidthM", "HeightM", "DepthM", "Attrs" }, new[]{ "X3D", "Y3D", "Z3D", "WidthM", "HeightM", "DepthM" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.BatchDetections), global::Nexus.V1.BatchDetections.Parser, new[]{ "Key", "Detections", "TotalCount", "Fps" }, null, null, null, null)
           }));
     }
     #endregion
@@ -69,7 +69,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.DetectionReflection.Descriptor.MessageTypes[0]; }
+      get { return global::Nexus.V1.DetectionReflection.Descriptor.MessageTypes[0]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -116,13 +116,13 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "key" field.</summary>
     public const int KeyFieldNumber = 1;
-    private global::Sentinel.V1.FrameKey key_;
+    private global::Nexus.V1.FrameKey key_;
     /// <summary>
     /// Identificador del frame
     /// </summary>
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.FrameKey Key {
+    public global::Nexus.V1.FrameKey Key {
       get { return key_; }
       set {
         key_ = value;
@@ -666,7 +666,7 @@ namespace Sentinel.V1 {
       }
       if (other.key_ != null) {
         if (key_ == null) {
-          Key = new global::Sentinel.V1.FrameKey();
+          Key = new global::Nexus.V1.FrameKey();
         }
         Key.MergeFrom(other.Key);
       }
@@ -727,7 +727,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;
@@ -805,7 +805,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;
@@ -890,7 +890,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.DetectionReflection.Descriptor.MessageTypes[1]; }
+      get { return global::Nexus.V1.DetectionReflection.Descriptor.MessageTypes[1]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -925,10 +925,10 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "key" field.</summary>
     public const int KeyFieldNumber = 1;
-    private global::Sentinel.V1.FrameKey key_;
+    private global::Nexus.V1.FrameKey key_;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::Sentinel.V1.FrameKey Key {
+    public global::Nexus.V1.FrameKey Key {
       get { return key_; }
       set {
         key_ = value;
@@ -937,12 +937,12 @@ namespace Sentinel.V1 {
 
     /// <summary>Field number for the "detections" field.</summary>
     public const int DetectionsFieldNumber = 2;
-    private static readonly pb::FieldCodec<global::Sentinel.V1.Detection> _repeated_detections_codec
-        = pb::FieldCodec.ForMessage(18, global::Sentinel.V1.Detection.Parser);
-    private readonly pbc::RepeatedField<global::Sentinel.V1.Detection> detections_ = new pbc::RepeatedField<global::Sentinel.V1.Detection>();
+    private static readonly pb::FieldCodec<global::Nexus.V1.Detection> _repeated_detections_codec
+        = pb::FieldCodec.ForMessage(18, global::Nexus.V1.Detection.Parser);
+    private readonly pbc::RepeatedField<global::Nexus.V1.Detection> detections_ = new pbc::RepeatedField<global::Nexus.V1.Detection>();
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public pbc::RepeatedField<global::Sentinel.V1.Detection> Detections {
+    public pbc::RepeatedField<global::Nexus.V1.Detection> Detections {
       get { return detections_; }
     }
 
@@ -1091,7 +1091,7 @@ namespace Sentinel.V1 {
       }
       if (other.key_ != null) {
         if (key_ == null) {
-          Key = new global::Sentinel.V1.FrameKey();
+          Key = new global::Nexus.V1.FrameKey();
         }
         Key.MergeFrom(other.Key);
       }
@@ -1119,7 +1119,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;
@@ -1153,7 +1153,7 @@ namespace Sentinel.V1 {
             break;
           case 10: {
             if (key_ == null) {
-              Key = new global::Sentinel.V1.FrameKey();
+              Key = new global::Nexus.V1.FrameKey();
             }
             input.ReadMessage(Key);
             break;

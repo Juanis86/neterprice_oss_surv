@@ -1,8 +1,8 @@
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     public interface IHealthConsumer
     {
-        void OnHealthReceived(global::Sentinel.V1.Health health);
+        void OnHealthReceived(global::Nexus.V1.Health health);
     }
 }
 

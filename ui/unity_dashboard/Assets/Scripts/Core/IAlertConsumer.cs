@@ -1,8 +1,8 @@
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     public interface IAlertConsumer
     {
-        void OnAlertReceived(global::Sentinel.V1.Alert alert);
+        void OnAlertReceived(global::Nexus.V1.Alert alert);
     }
 }
 

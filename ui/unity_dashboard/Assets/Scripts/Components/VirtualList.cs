@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Sentinel.UI.Components
+namespace Nexus.UI.Components
 {
     /// <summary>
     /// Lista virtualizada para renderizar grandes datasets con O(1) performance.

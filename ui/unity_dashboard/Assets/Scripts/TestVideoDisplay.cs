@@ -3,7 +3,7 @@ using UnityEngine.Networking;
 using UnityEngine.UI;
 using System.Collections;
 
-namespace Sentinel.UI.Test
+namespace Nexus.UI.Test
 {
     /// <summary>
     /// Script de prueba simple para diagnosticar visualización de video.

@@ -9,7 +9,7 @@ using pb = global::Google.Protobuf;
 using pbc = global::Google.Protobuf.Collections;
 using pbr = global::Google.Protobuf.Reflection;
 using scg = global::System.Collections.Generic;
-namespace Sentinel.V1 {
+namespace Nexus.V1 {
 
   /// <summary>Holder for reflection information generated from frame_key.proto</summary>
   public static partial class FrameKeyReflection {
@@ -31,7 +31,7 @@ namespace Sentinel.V1 {
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Sentinel.V1.FrameKey), global::Sentinel.V1.FrameKey.Parser, new[]{ "SiteId", "CamId", "TsMs", "Seq" }, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::Nexus.V1.FrameKey), global::Nexus.V1.FrameKey.Parser, new[]{ "SiteId", "CamId", "TsMs", "Seq" }, null, null, null, null)
           }));
     }
     #endregion
@@ -56,7 +56,7 @@ namespace Sentinel.V1 {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::Sentinel.V1.FrameKeyReflection.Descriptor.MessageTypes[0]; }
+      get { return global::Nexus.V1.FrameKeyReflection.Descriptor.MessageTypes[0]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

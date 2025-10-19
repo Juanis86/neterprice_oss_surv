@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Sentinel.UI.Core;
-using Sentinel.UI.Components;
-using Sentinel.UI.Models;
-using Sentinel.UI.Services;
+using Nexus.UI.Core;
+using Nexus.UI.Components;
+using Nexus.UI.Models;
+using Nexus.UI.Services;
 
-namespace Sentinel.UI.Screens
+namespace Nexus.UI.Screens
 {
     /// <summary>
     /// Pantalla de Incidentes - Triaje de alertas.
@@ -33,7 +33,7 @@ namespace Sentinel.UI.Screens
     /// - Escalate: Aumentar severidad
     /// - Resolve: Marcar como resuelta
     /// </summary>
-    public class IncidentesScreen : MonoBehaviour, Sentinel.UI.Core.IAlertConsumer
+    public class IncidentesScreen : MonoBehaviour, Nexus.UI.Core.IAlertConsumer
     {
         [Header("Services")]
         private ThemeManager _themeManager;
@@ -366,7 +366,7 @@ namespace Sentinel.UI.Screens
         /// <summary>
         /// Handler de alerta recibida.
         /// </summary>
-        public void OnAlertReceived(global::Sentinel.V1.Alert alert)
+        public void OnAlertReceived(global::Nexus.V1.Alert alert)
         {
             var alertModel = AlertModel.FromProtobuf(alert);
             if (alertModel == null) return;

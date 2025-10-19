@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEditor.SceneManagement;
 using System.IO;
 
-namespace Sentinel.UI.Editor
+namespace Nexus.UI.Editor
 {
     /// <summary>
     /// Editor tool para construir y configurar la escena del Dashboard desde cero.
@@ -30,7 +30,7 @@ namespace Sentinel.UI.Editor
         {
             if (!EditorUtility.DisplayDialog(
                 "Build Complete Scene",
-                "This will create a complete Sentinel Dashboard scene.\n\n" +
+                "This will create a complete NEXUS Control Center scene.\n\n" +
                 "Existing scene will be backed up.\n\n" +
                 "Continue?",
                 "Yes", "Cancel"))
@@ -45,11 +45,11 @@ namespace Sentinel.UI.Editor
 
         void OnGUI()
         {
-            GUILayout.Label("Sentinel Dashboard Scene Builder", EditorStyles.boldLabel);
+            GUILayout.Label("NEXUS Control Center Scene Builder", EditorStyles.boldLabel);
             EditorGUILayout.Space();
 
             EditorGUILayout.HelpBox(
-                "This will create a complete Sentinel Dashboard scene with:\n\n" +
+                "This will create a complete NEXUS Control Center scene with:\n\n" +
                 "• Main Camera (orthographic, dark background)\n" +
                 "• EventSystem (UI input handling)\n" +
                 "• Canvas (1920x1080 reference resolution)\n" +
@@ -83,7 +83,7 @@ namespace Sentinel.UI.Editor
 
         public void BuildCompleteScene()
         {
-            Debug.Log("🚀 Building Sentinel Dashboard Scene...");
+            Debug.Log("🚀 Building NEXUS Control Center Scene...");
 
             // 1. Create new scene
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -151,10 +151,10 @@ namespace Sentinel.UI.Editor
 
             // 7. Create UIBootstrap GameObject
             GameObject bootstrapGo = new GameObject("UIBootstrap");
-            var bootstrap = bootstrapGo.AddComponent<Sentinel.UI.Core.UIBootstrap>();
+            var bootstrap = bootstrapGo.AddComponent<Nexus.UI.Core.UIBootstrap>();
 
             // Use reflection to set private fields since they might not be public
-            var type = typeof(Sentinel.UI.Core.UIBootstrap);
+            var type = typeof(Nexus.UI.Core.UIBootstrap);
             var natsField = type.GetField("natsWsUrl", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
             var verboseField = type.GetField("verboseLogging", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
 
@@ -165,7 +165,7 @@ namespace Sentinel.UI.Editor
 
             // 8. Create Managers GameObject (for ThemeManager, etc.)
             GameObject managersGo = new GameObject("Managers");
-            var themeManager = managersGo.AddComponent<Sentinel.UI.Core.ThemeManager>();
+            var themeManager = managersGo.AddComponent<Nexus.UI.Core.ThemeManager>();
             Debug.Log("✅ ThemeManager created");
 
             // 9. Save scene
@@ -200,7 +200,7 @@ namespace Sentinel.UI.Editor
 
             EditorUtility.DisplayDialog(
                 "Scene Build Complete",
-                $"Sentinel Dashboard scene created successfully!\n\n" +
+                $"NEXUS Control Center scene created successfully!\n\n" +
                 $"Scene: {scenePath}\n\n" +
                 $"Components:\n" +
                 $"✅ Main Camera (orthographic)\n" +
@@ -253,7 +253,7 @@ namespace Sentinel.UI.Editor
 
             foreach (var asm in assemblies)
             {
-                if (asm.FullName.Contains("Sentinel") || asm.FullName.Contains("Assembly-CSharp"))
+                if (asm.FullName.Contains("NEXUS") || asm.FullName.Contains("Assembly-CSharp"))
                 {
                     sentinelAssemblies++;
                     Debug.Log($"✅ Assembly loaded: {asm.GetName().Name}");

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Sentinel.UI.Components
+namespace Nexus.UI.Components
 {
     /// <summary>
     /// Aplica un material de borde redondeado con glow tipo "neón" a un Image UI.

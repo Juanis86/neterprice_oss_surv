@@ -1,4 +1,4 @@
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     /// <summary>
     /// Catálogo de streams disponibles para las pantallas del dashboard.

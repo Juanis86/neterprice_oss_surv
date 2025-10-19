@@ -6,10 +6,10 @@ using UnityEditor.SceneManagement;
 using System.Text;
 using System.Linq;
 
-namespace Sentinel.UI.Editor
+namespace Nexus.UI.Editor
 {
     /// <summary>
-    /// Herramienta de diagnóstico para Sentinel Dashboard.
+    /// Herramienta de diagnóstico para NEXUS Control Center.
     /// Detecta problemas comunes y sugiere soluciones.
     /// </summary>
     public class DiagnosticTool : EditorWindow
@@ -48,7 +48,7 @@ namespace Sentinel.UI.Editor
 
         void OnGUI()
         {
-            GUILayout.Label("Sentinel Dashboard Diagnostics", EditorStyles.boldLabel);
+            GUILayout.Label("NEXUS Control Center Diagnostics", EditorStyles.boldLabel);
             EditorGUILayout.Space();
 
             if (GUILayout.Button("Run Diagnostics", GUILayout.Height(30)))
@@ -252,7 +252,7 @@ namespace Sentinel.UI.Editor
             report.AppendLine("🚀 UIBOOTSTRAP CHECK");
             report.AppendLine("-".PadRight(60, '-'));
 
-            var bootstrap = FindObjectOfType<Sentinel.UI.Core.UIBootstrap>();
+            var bootstrap = FindObjectOfType<Nexus.UI.Core.UIBootstrap>();
             if (bootstrap == null)
             {
                 report.AppendLine("❌ No UIBootstrap found - Dashboard will not initialize!");
@@ -374,11 +374,11 @@ namespace Sentinel.UI.Editor
             }
 
             // Fix 4: Ensure UIBootstrap
-            var bootstrap = FindObjectOfType<Sentinel.UI.Core.UIBootstrap>();
+            var bootstrap = FindObjectOfType<Nexus.UI.Core.UIBootstrap>();
             if (bootstrap == null)
             {
                 GameObject bootstrapGo = new GameObject("UIBootstrap");
-                bootstrapGo.AddComponent<Sentinel.UI.Core.UIBootstrap>();
+                bootstrapGo.AddComponent<Nexus.UI.Core.UIBootstrap>();
                 Debug.Log("✅ Created UIBootstrap");
             }
 

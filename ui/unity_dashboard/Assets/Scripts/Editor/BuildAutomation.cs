@@ -5,10 +5,10 @@ using System;
 using System.IO;
 using System.Linq;
 
-namespace Sentinel.UI.Editor
+namespace Nexus.UI.Editor
 {
     /// <summary>
-    /// Sistema de build automatizado para el Sentinel Dashboard.
+    /// Sistema de build automatizado para el NEXUS Control Center.
     /// Soporta builds para Linux, Windows, macOS y WebGL.
     /// </summary>
     public class BuildAutomation
@@ -54,7 +54,7 @@ namespace Sentinel.UI.Editor
         }
 
         /// <summary>
-        /// Build desde línea de comandos. Llamar con: -executeMethod Sentinel.UI.Editor.BuildAutomation.BuildFromCommandLine
+        /// Build desde línea de comandos. Llamar con: -executeMethod Nexus.UI.Editor.BuildAutomation.BuildFromCommandLine
         /// </summary>
         public static void BuildFromCommandLine()
         {
@@ -134,8 +134,8 @@ namespace Sentinel.UI.Editor
             }
 
             // Configuraciones generales
-            PlayerSettings.companyName = "Sentinel";
-            PlayerSettings.productName = "Sentinel Dashboard";
+            PlayerSettings.companyName = "NEXUS";
+            PlayerSettings.productName = "NEXUS Control Center";
             PlayerSettings.bundleVersion = "1.0.0";
 
             // Ejecutar build

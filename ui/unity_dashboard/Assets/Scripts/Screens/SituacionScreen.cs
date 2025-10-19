@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using Sentinel.UI.Core;
-using Sentinel.UI.Components;
-using Sentinel.UI.Models;
-using Sentinel.UI.Services;
+using Nexus.UI.Core;
+using Nexus.UI.Components;
+using Nexus.UI.Models;
+using Nexus.UI.Services;
 
-namespace Sentinel.UI.Screens
+namespace Nexus.UI.Screens
 {
     /// <summary>
     /// Pantalla de Situación - Vista general del sistema.
@@ -37,7 +37,7 @@ namespace Sentinel.UI.Screens
     /// - Timeline: eventos en tiempo real
     /// - IA: cada 10 segundos
     /// </summary>
-    public class SituacionScreen : MonoBehaviour, Sentinel.UI.Core.IDetectionConsumer
+    public class SituacionScreen : MonoBehaviour, Nexus.UI.Core.IDetectionConsumer
     {
         [Header("Services")]
         private NatsWsClient _natsClient;
@@ -492,7 +492,7 @@ namespace Sentinel.UI.Screens
         /// <summary>
         /// Handler de detecciones (llamado desde ScreenManager).
         /// </summary>
-        public void OnDetectionReceived(global::Sentinel.V1.Detection detection)
+        public void OnDetectionReceived(global::Nexus.V1.Detection detection)
         {
             var model = DetectionModel.FromProtobuf(detection);
             if (model == null) return;
@@ -522,7 +522,7 @@ namespace Sentinel.UI.Screens
         /// <summary>
         /// Handler de alertas.
         /// </summary>
-        public void OnAlertReceived(global::Sentinel.V1.Alert alert)
+        public void OnAlertReceived(global::Nexus.V1.Alert alert)
         {
             _alertsActive++;
             _eventsToday++;

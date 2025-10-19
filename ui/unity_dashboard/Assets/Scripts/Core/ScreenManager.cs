@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Sentinel.UI.Services;
+using Nexus.UI.Services;
 
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     /// <summary>
     /// Gestor de navegación entre las 9 pantallas del dashboard.
@@ -223,28 +223,28 @@ namespace Sentinel.UI.Core
             switch (screenName)
             {
                 case "Situacion":
-                    var situacion = screenGO.AddComponent<Sentinel.UI.Screens.SituacionScreen>();
+                    var situacion = screenGO.AddComponent<Nexus.UI.Screens.SituacionScreen>();
                     situacion.Initialize(_natsClient, _themeManager);
                     break;
 
                 case "Camaras":
-                    var camaras = screenGO.AddComponent<Sentinel.UI.Screens.CamarasScreen>();
+                    var camaras = screenGO.AddComponent<Nexus.UI.Screens.CamarasScreen>();
                     camaras.Initialize(_themeManager);
                     break;
 
                 case "Incidentes":
-                    var incidentes = screenGO.AddComponent<Sentinel.UI.Screens.IncidentesScreen>();
+                    var incidentes = screenGO.AddComponent<Nexus.UI.Screens.IncidentesScreen>();
                     incidentes.Initialize(_themeManager);
                     break;
 
                 case "Salud":
-                    var salud = screenGO.AddComponent<Sentinel.UI.Screens.SaludScreen>();
+                    var salud = screenGO.AddComponent<Nexus.UI.Screens.SaludScreen>();
                     salud.Initialize(_themeManager);
                     break;
 
                 case "Mapa":
                     // Evitar dependencia de compilación dura por si el script no está presente
-                    var mapaType = System.Type.GetType("Sentinel.UI.Screens.MapaScreen, Assembly-CSharp");
+                    var mapaType = System.Type.GetType("Nexus.UI.Screens.MapaScreen, Assembly-CSharp");
                     if (mapaType != null)
                     {
                         var comp = screenGO.AddComponent(mapaType) as MonoBehaviour;
@@ -355,10 +355,10 @@ namespace Sentinel.UI.Core
         /// <summary>
         /// Distribuye detección recibida a pantallas relevantes.
         /// </summary>
-        public void OnDetectionReceived(global::Sentinel.V1.Detection detection)
+        public void OnDetectionReceived(global::Nexus.V1.Detection detection)
         {
             if (detection == null) return;
-            var model = Sentinel.UI.Models.DetectionModel.FromProtobuf(detection);
+            var model = Nexus.UI.Models.DetectionModel.FromProtobuf(detection);
             if (model == null) return;
 
             // Entregar a cualquier pantalla que implemente IDetectionConsumer
@@ -377,7 +377,7 @@ namespace Sentinel.UI.Core
         /// <summary>
         /// Distribuye alerta recibida a pantallas relevantes.
         /// </summary>
-        public void OnAlertReceived(global::Sentinel.V1.Alert alert)
+        public void OnAlertReceived(global::Nexus.V1.Alert alert)
         {
             foreach (var kv in _screens)
             {
@@ -395,7 +395,7 @@ namespace Sentinel.UI.Core
         /// <summary>
         /// Distribuye track 3D recibido a pantallas relevantes.
         /// </summary>
-        public void OnTrackReceived(global::Sentinel.V1.Track3D track)
+        public void OnTrackReceived(global::Nexus.V1.Track3D track)
         {
             foreach (var kv in _screens)
             {
@@ -412,7 +412,7 @@ namespace Sentinel.UI.Core
         /// <summary>
         /// Distribuye health update a pantallas relevantes.
         /// </summary>
-        public void OnHealthReceived(global::Sentinel.V1.Health health)
+        public void OnHealthReceived(global::Nexus.V1.Health health)
         {
             foreach (var kv in _screens)
             {

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Sentinel.UI.Core;
+using Nexus.UI.Core;
 
-namespace Sentinel.UI.Screens
+namespace Nexus.UI.Screens
 {
     /// <summary>
     /// Pantalla de Mapa 3D (gemelo digital light) que visualiza tracks 3D en tiempo real.
@@ -100,7 +100,7 @@ namespace Sentinel.UI.Screens
         }
 
         // Recibe tracks 3D en tiempo real
-        public void OnTrackReceived(global::Sentinel.V1.Track3D track)
+        public void OnTrackReceived(global::Nexus.V1.Track3D track)
         {
             if (track == null) return;
             string id = string.IsNullOrEmpty(track.TrackId) ? System.Guid.NewGuid().ToString() : track.TrackId;

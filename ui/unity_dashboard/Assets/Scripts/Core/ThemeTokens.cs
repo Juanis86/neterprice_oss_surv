@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Sentinel.UI.Core
+namespace Nexus.UI.Core
 {
     /// <summary>
     /// ScriptableObject con tokens de diseño (paleta y espaciado)

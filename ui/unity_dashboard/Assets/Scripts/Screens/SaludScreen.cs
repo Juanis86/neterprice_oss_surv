@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Sentinel.UI.Core;
-using Sentinel.UI.Components;
-using Sentinel.UI.Models;
-using Sentinel.UI.Services;
+using Nexus.UI.Core;
+using Nexus.UI.Components;
+using Nexus.UI.Models;
+using Nexus.UI.Services;
 
-namespace Sentinel.UI.Screens
+namespace Nexus.UI.Screens
 {
     /// <summary>
     /// Pantalla de Salud del Sistema - Monitoreo de servicios.
@@ -21,7 +21,7 @@ namespace Sentinel.UI.Screens
     ///
     /// Layout: Grid de cards, una por servicio
     /// </summary>
-    public class SaludScreen : MonoBehaviour, Sentinel.UI.Core.IHealthConsumer
+    public class SaludScreen : MonoBehaviour, Nexus.UI.Core.IHealthConsumer
     {
         [Header("Services")]
         private ThemeManager _themeManager;
@@ -141,7 +141,7 @@ namespace Sentinel.UI.Screens
             }
         }
 
-        public void OnHealthReceived(global::Sentinel.V1.Health health)
+        public void OnHealthReceived(global::Nexus.V1.Health health)
         {
             var healthModel = HealthModel.FromProtobuf(health);
             if (healthModel == null) return;

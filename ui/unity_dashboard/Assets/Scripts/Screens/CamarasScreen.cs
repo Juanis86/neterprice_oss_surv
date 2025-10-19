@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using Sentinel.UI.Core;
-using Sentinel.UI.Components;
-using Sentinel.UI.Models;
-// using Sentinel.UI.Core; // removed duplicate
+using Nexus.UI.Core;
+using Nexus.UI.Components;
+using Nexus.UI.Models;
+// using Nexus.UI.Core; // removed duplicate
 
-namespace Sentinel.UI.Screens
+namespace Nexus.UI.Screens
 {
     /// <summary>
     /// Pantalla de Cámaras - Vista completa de todas las cámaras.
@@ -106,8 +106,8 @@ namespace Sentinel.UI.Screens
                     {
                         CameraId = source.CameraId,
                         DisplayName = source.DisplayName,
-                        Type = Sentinel.UI.Models.CameraType.Fixed,
-                        Status = Sentinel.UI.Models.CameraStatus.Online,
+                        Type = Nexus.UI.Models.CameraType.Fixed,
+                        Status = Nexus.UI.Models.CameraStatus.Online,
                         StreamUrl = StreamDemoCatalog.UseWebRTCStreaming ? source.WebRtcUrl : null,
                         SnapshotUrl = StreamDemoCatalog.UseWebRTCStreaming ? null : source.SnapshotUrl,
                         Width = 1920,
@@ -122,8 +122,8 @@ namespace Sentinel.UI.Screens
                     {
                         CameraId = camId,
                         DisplayName = $"Cámara {i} (Mock)",
-                        Type = Sentinel.UI.Models.CameraType.Fixed,
-                        Status = Sentinel.UI.Models.CameraStatus.Offline,
+                        Type = Nexus.UI.Models.CameraType.Fixed,
+                        Status = Nexus.UI.Models.CameraStatus.Offline,
                         StreamUrl = null,
                         SnapshotUrl = null,
                         Width = 1920,

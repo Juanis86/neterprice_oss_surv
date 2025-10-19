@@ -2,7 +2,7 @@ using System;
 using System.Collections.Concurrent;
 using UnityEngine;
 
-namespace Sentinel.UI.Utils
+namespace Nexus.UI.Utils
 {
     /// <summary>
     /// Dispatcher para ejecutar callbacks en el hilo principal de Unity.

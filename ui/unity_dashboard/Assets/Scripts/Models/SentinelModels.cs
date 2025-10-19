@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Sentinel.UI.Models
+namespace Nexus.UI.Models
 {
     /// <summary>
     /// Modelos Unity-friendly mapeados desde tipos Protobuf.
@@ -46,7 +46,7 @@ namespace Sentinel.UI.Models
         /// <summary>
         /// Convierte desde protobuf Detection.
         /// </summary>
-        public static DetectionModel FromProtobuf(global::Sentinel.V1.Detection det)
+        public static DetectionModel FromProtobuf(global::Nexus.V1.Detection det)
         {
             if (det == null) return null;
 
@@ -143,7 +143,7 @@ namespace Sentinel.UI.Models
         /// <summary>
         /// Convierte desde protobuf Alert.
         /// </summary>
-        public static AlertModel FromProtobuf(global::Sentinel.V1.Alert alert)
+        public static AlertModel FromProtobuf(global::Nexus.V1.Alert alert)
         {
             if (alert == null) return null;
 
@@ -207,19 +207,19 @@ namespace Sentinel.UI.Models
             return model;
         }
 
-        private static AlertType MapAlertType(global::Sentinel.V1.Alert.Types.AlertType protoType)
+        private static AlertType MapAlertType(global::Nexus.V1.Alert.Types.AlertType protoType)
         {
             switch (protoType)
             {
-                case global::Sentinel.V1.Alert.Types.AlertType.Fight: return AlertType.Fight;
-                case global::Sentinel.V1.Alert.Types.AlertType.Theft: return AlertType.Theft;
-                case global::Sentinel.V1.Alert.Types.AlertType.Intrusion: return AlertType.Intrusion;
-                case global::Sentinel.V1.Alert.Types.AlertType.Loitering: return AlertType.Loitering;
-                case global::Sentinel.V1.Alert.Types.AlertType.Fire: return AlertType.Fire;
-                case global::Sentinel.V1.Alert.Types.AlertType.Fall: return AlertType.Fall;
-                case global::Sentinel.V1.Alert.Types.AlertType.Weapon: return AlertType.Weapon;
-                case global::Sentinel.V1.Alert.Types.AlertType.VehicleSpeeding: return AlertType.VehicleSpeeding;
-                case global::Sentinel.V1.Alert.Types.AlertType.CrowdDensity: return AlertType.CrowdDensity;
+                case global::Nexus.V1.Alert.Types.AlertType.Fight: return AlertType.Fight;
+                case global::Nexus.V1.Alert.Types.AlertType.Theft: return AlertType.Theft;
+                case global::Nexus.V1.Alert.Types.AlertType.Intrusion: return AlertType.Intrusion;
+                case global::Nexus.V1.Alert.Types.AlertType.Loitering: return AlertType.Loitering;
+                case global::Nexus.V1.Alert.Types.AlertType.Fire: return AlertType.Fire;
+                case global::Nexus.V1.Alert.Types.AlertType.Fall: return AlertType.Fall;
+                case global::Nexus.V1.Alert.Types.AlertType.Weapon: return AlertType.Weapon;
+                case global::Nexus.V1.Alert.Types.AlertType.VehicleSpeeding: return AlertType.VehicleSpeeding;
+                case global::Nexus.V1.Alert.Types.AlertType.CrowdDensity: return AlertType.CrowdDensity;
                 default: return AlertType.Unknown;
             }
         }
@@ -303,7 +303,7 @@ namespace Sentinel.UI.Models
         /// <summary>
         /// Convierte desde protobuf Track3D.
         /// </summary>
-        public static TrackModel FromProtobuf(global::Sentinel.V1.Track3D track)
+        public static TrackModel FromProtobuf(global::Nexus.V1.Track3D track)
         {
             if (track == null) return null;
 
@@ -333,13 +333,13 @@ namespace Sentinel.UI.Models
             return model;
         }
 
-        private static TrackState MapTrackStatus(global::Sentinel.V1.Track3D.Types.TrackStatus status)
+        private static TrackState MapTrackStatus(global::Nexus.V1.Track3D.Types.TrackStatus status)
         {
             switch (status)
             {
-                case global::Sentinel.V1.Track3D.Types.TrackStatus.Tentative: return TrackState.Tentative;
-                case global::Sentinel.V1.Track3D.Types.TrackStatus.Confirmed: return TrackState.Confirmed;
-                case global::Sentinel.V1.Track3D.Types.TrackStatus.Lost: return TrackState.Lost;
+                case global::Nexus.V1.Track3D.Types.TrackStatus.Tentative: return TrackState.Tentative;
+                case global::Nexus.V1.Track3D.Types.TrackStatus.Confirmed: return TrackState.Confirmed;
+                case global::Nexus.V1.Track3D.Types.TrackStatus.Lost: return TrackState.Lost;
                 default: return TrackState.Unknown;
             }
         }
@@ -385,7 +385,7 @@ namespace Sentinel.UI.Models
         /// <summary>
         /// Convierte desde protobuf Health.
         /// </summary>
-        public static HealthModel FromProtobuf(global::Sentinel.V1.Health health)
+        public static HealthModel FromProtobuf(global::Nexus.V1.Health health)
         {
             if (health == null) return null;
 
@@ -416,14 +416,14 @@ namespace Sentinel.UI.Models
             return model;
         }
 
-        private static HealthStatus MapHealthStatus(global::Sentinel.V1.Health.Types.Status status)
+        private static HealthStatus MapHealthStatus(global::Nexus.V1.Health.Types.Status status)
         {
             switch (status)
             {
-                case global::Sentinel.V1.Health.Types.Status.Healthy: return HealthStatus.Healthy;
-                case global::Sentinel.V1.Health.Types.Status.Degraded: return HealthStatus.Degraded;
-                case global::Sentinel.V1.Health.Types.Status.Unhealthy: return HealthStatus.Unhealthy;
-                case global::Sentinel.V1.Health.Types.Status.Offline: return HealthStatus.Down;
+                case global::Nexus.V1.Health.Types.Status.Healthy: return HealthStatus.Healthy;
+                case global::Nexus.V1.Health.Types.Status.Degraded: return HealthStatus.Degraded;
+                case global::Nexus.V1.Health.Types.Status.Unhealthy: return HealthStatus.Unhealthy;
+                case global::Nexus.V1.Health.Types.Status.Offline: return HealthStatus.Down;
                 default: return HealthStatus.Unknown;
             }
         }
