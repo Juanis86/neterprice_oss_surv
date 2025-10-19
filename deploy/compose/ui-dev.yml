@@ -1,0 +1,48 @@
+version: '3.8'
+
+# Stack mínimo para modo ONLINE del dashboard Unity
+# Incluye NATS (mensajería) y UI Gateway (WebSocket → Unity)
+
+services:
+  nats:
+    image: nats:2.10-alpine
+    container_name: sentinel-nats
+    command:
+      - "--jetstream"
+      - "--store_dir=/data"
+      - "--http_port=8222"
+    ports:
+      - "4222:4222"   # Conexiones clientes
+      - "8222:8222"   # Monitoring HTTP
+    volumes:
+      - nats_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  ui-gateway:
+    build:
+      context: ../..
+      dockerfile: ui/gateway/Dockerfile
+    container_name: sentinel-ui-gateway
+    ports:
+      - "8765:8765"
+    environment:
+      NATS_URL: "nats://nats:4222"
+      PORT: "8765"
+      ENV: "development"
+    depends_on:
+      nats:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8765/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  nats_data:

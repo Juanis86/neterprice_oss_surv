@@ -1,0 +1,35 @@
+# Qdrant Configuration for Sentinel ReID Vector Search
+
+log_level: INFO
+
+service:
+  http_port: 6333
+  grpc_port: 6334
+  enable_tls: false
+  max_request_size_mb: 32
+  max_workers: 4
+
+storage:
+  storage_path: /qdrant/storage
+  snapshots_path: /qdrant/snapshots
+  on_disk_payload: true
+
+  # Performance tuning
+  performance:
+    max_search_threads: 4
+    optimizers_config:
+      deleted_threshold: 0.2
+      vacuum_min_vector_number: 1000
+      default_segment_number: 4
+      max_segment_size_kb: 200000
+      memmap_threshold_kb: 50000
+      indexing_threshold_kb: 20000
+      flush_interval_sec: 5
+      max_optimization_threads: 2
+
+# Cluster configuration (future multi-node setup)
+cluster:
+  enabled: false
+
+# Telemetry
+telemetry_disabled: false

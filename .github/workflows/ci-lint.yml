@@ -1,0 +1,62 @@
+name: CI - Lint
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install black flake8 mypy pylint bandit
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Black formatting check
+        run: |
+          black --check --diff ros2_workspace/src/
+
+      - name: Flake8 linting
+        run: |
+          flake8 ros2_workspace/src/ --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 ros2_workspace/src/ --count --exit-zero --max-complexity=15 --max-line-length=120 --statistics
+
+      - name: MyPy type checking
+        run: |
+          mypy ros2_workspace/src/sentinel_edge_autonomous/sentinel_edge_autonomous/ --ignore-missing-imports --no-strict-optional
+          mypy ros2_workspace/src/sentinel_central/sentinel_central/ --ignore-missing-imports --no-strict-optional
+        continue-on-error: true
+
+      - name: Pylint code quality
+        run: |
+          pylint ros2_workspace/src/sentinel_edge_autonomous/sentinel_edge_autonomous/*.py --exit-zero --max-line-length=120
+          pylint ros2_workspace/src/sentinel_central/sentinel_central/*.py --exit-zero --max-line-length=120
+        continue-on-error: true
+
+      - name: Bandit security scan
+        run: |
+          bandit -r ros2_workspace/src/ -ll -f json -o bandit-report.json
+          bandit -r ros2_workspace/src/ -ll
+
+      - name: Upload Bandit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bandit-security-report
+          path: bandit-report.json

@@ -1,0 +1,25 @@
+# Dockerfile optimizado - copia el binario pre-compilado
+FROM debian:bullseye-slim
+
+# Install solo GStreamer runtime (mucho más liviano que build tools)
+RUN apt-get update && apt-get install -y \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly \
+    gstreamer1.0-libav \
+    gstreamer1.0-tools \
+    gstreamer1.0-rtsp \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copiar binario pre-compilado desde el host
+COPY target/release/sentinel-preprocessor /app/
+
+# Run as non-root user
+RUN useradd -m -u 1000 sentinel && chown -R sentinel:sentinel /app
+USER sentinel
+
+ENTRYPOINT ["/app/sentinel-preprocessor"]

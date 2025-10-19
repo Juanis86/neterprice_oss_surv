@@ -1,0 +1,149 @@
+version: '3.8'
+
+# Stack de Analítica para Sentinel - OPTIMIZADO
+# Consume streams RTSP → Detecta objetos → Publica eventos
+# Arquitectura: Rust Preprocessor → Redis → Python Detection → NATS
+
+x-build-defaults: &build-defaults
+  DOCKER_BUILDKIT: 1
+  BUILDKIT_PROGRESS: plain
+
+services:
+  # Redis Streams - Inter-process communication
+  redis:
+    image: redis:7-alpine
+    container_name: sentinel-analytics-redis
+    ports:
+      - "6381:6379"
+    command: redis-server --save 60 1 --loglevel warning --maxmemory 512mb --maxmemory-policy allkeys-lru
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    restart: unless-stopped
+
+  # NATS - Event messaging
+  nats:
+    image: nats:latest
+    container_name: sentinel-analytics-nats
+    ports:
+      - "4222:4222"   # Client connections
+      - "8222:8222"   # HTTP monitoring
+    command: ["-js", "-m", "8222", "-D"]
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
+    restart: unless-stopped
+
+  # Rust Preprocessor - RTSP ingestion + SSIM keyframe detection (DISABLED - needs config)
+  # preprocessor:
+  #   build:
+  #     context: ../../rust_preprocessor
+  #     dockerfile: Dockerfile
+  #     args:
+  #       <<: *build-defaults
+  #   image: sentinel/preprocessor:latest
+  #   container_name: sentinel-preprocessor
+  #   volumes:
+  #     - ../../config:/config:ro
+  #   environment:
+  #     RUST_LOG: info
+  #     CONFIG_PATH: /config/preprocessor.yaml
+  #   depends_on:
+  #     - redis
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: '2.0'
+  #         memory: 1G
+  #       reservations:
+  #         cpus: '0.5'
+  #         memory: 256M
+  #   restart: unless-stopped
+
+  # Python Detection Engine - YOLO + ByteTracker (CPU-only para build rápido)
+  detection-engine:
+    build:
+      context: ../../core/detection_engine
+      dockerfile: Dockerfile
+      args:
+        <<: *build-defaults
+    image: sentinel/detection-engine:latest
+    container_name: sentinel-detection-engine
+    volumes:
+      - ../../config:/config:ro
+      - yolo-cache:/home/sentinel/.cache/torch:rw
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      REDIS_URL: "redis://redis:6379"
+      NATS_URL: "nats://nats:4222"
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "4"
+      MKL_NUM_THREADS: "4"
+    command: ["python3", "-u", "detection_service.py", "--camera-id", "cam01", "--redis-url", "redis://redis:6379", "--nats-url", "nats://nats:4222"]
+    depends_on:
+      - redis
+      - nats
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 2G
+        reservations:
+          cpus: '1.0'
+          memory: 512M
+    restart: unless-stopped
+
+  # Video Compositor - Combina RTSP + detecciones → Frames con overlays para Unity
+  video-compositor:
+    build:
+      context: ../../services/video_compositor
+      dockerfile: Dockerfile
+      args:
+        <<: *build-defaults
+    image: sentinel/video-compositor:latest
+    container_name: sentinel-video-compositor
+    ports:
+      - "8081:8081"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      NATS_URL: "nats://nats:4222"
+      HTTP_PORT: "8081"
+      DETECTION_TTL: "2.0"
+      FRAME_CACHE_SIZE: "10"
+      # Camera RTSP URLs (connect to MediaMTX from rtsp-dev.yml)
+      CAM_01_RTSP: "rtsp://mediamtx:8554/test_stream"
+      CAM_02_RTSP: "rtsp://mediamtx:8554/test_stream"
+      CAM_03_RTSP: "rtsp://mediamtx:8554/test_stream"
+      CAM_04_RTSP: "rtsp://mediamtx:8554/test_stream"
+    depends_on:
+      - nats
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    restart: unless-stopped
+
+volumes:
+  yolo-cache:
+    name: sentinel-yolo-cache
+
+networks:
+  default:
+    name: sentinel
+    external: true

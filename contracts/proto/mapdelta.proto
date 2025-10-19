@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package sentinel.v1;
+
+option go_package = "github.com/sentinel/contracts/gen/go";
+
+import "google/protobuf/timestamp.proto";
+
+// MapDelta: Actualización incremental del mapa 3D
+// Publicado por: map_unit (Level 1)
+// Subject NATS: map.delta.<site_id>
+message MapDelta {
+  // ID del sitio
+  string site_id = 1;
+
+  // ID de la cámara que generó el delta
+  string cam_id = 2;
+
+  // Tipo de actualización
+  enum DeltaType {
+    TSDF_PATCH = 0;       // Parche TSDF binario
+    SEMANTIC_UPDATE = 1;   // Actualización semántica
+    GROUND_PLANE = 2;      // Actualización de plano de suelo
+    OBSTACLE_ADD = 3;      // Nuevo obstáculo
+    OBSTACLE_REMOVE = 4;   // Obstáculo removido
+  }
+  DeltaType type = 3;
+
+  // Payload binario (serializado según tipo)
+  // Para TSDF_PATCH: chunk binario comprimido
+  // Para SEMANTIC_UPDATE: protobuf SemanticPatch
+  // Para GROUND_PLANE: protobuf GroundPlane
+  bytes payload = 4;
+
+  // Bounding box del delta (metros, coordenadas sitio)
+  optional BBox3D bbox = 5;
+
+  // Timestamp de la actualización
+  google.protobuf.Timestamp ts = 6;
+
+  // Versión del mapa (para consistencia)
+  uint64 map_version = 7;
+
+  // Compresión aplicada
+  enum Compression {
+    NONE = 0;
+    GZIP = 1;
+    ZSTD = 2;
+  }
+  Compression compression = 8;
+}
+
+// BBox3D: Bounding box 3D
+message BBox3D {
+  float x_min = 1;
+  float y_min = 2;
+  float z_min = 3;
+  float x_max = 4;
+  float y_max = 5;
+  float z_max = 6;
+}
+
+// GroundPlane: Plano de suelo
+message GroundPlane {
+  // Ecuación del plano: ax + by + cz + d = 0
+  float a = 1;
+  float b = 2;
+  float c = 3;
+  float d = 4;
+
+  // Confianza de la estimación
+  float confidence = 5;
+
+  // Número de puntos usados para estimar
+  uint32 num_points = 6;
+}
+
+// SemanticPatch: Actualización semántica
+message SemanticPatch {
+  // Voxel updates
+  repeated VoxelUpdate voxels = 1;
+}
+
+message VoxelUpdate {
+  // Coordenadas del voxel (índices discretos)
+  int32 x = 1;
+  int32 y = 2;
+  int32 z = 3;
+
+  // Clase semántica
+  enum SemanticClass {
+    UNKNOWN = 0;
+    GROUND = 1;
+    WALL = 2;
+    CEILING = 3;
+    PERSON = 4;
+    VEHICLE = 5;
+    VEGETATION = 6;
+    FURNITURE = 7;
+  }
+  SemanticClass cls = 4;
+
+  // Confianza
+  float confidence = 5;
+}

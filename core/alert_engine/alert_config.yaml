@@ -1,0 +1,47 @@
+# Alert Engine Configuration
+
+nats_url: "nats://localhost:4222"
+site_id: "site0"
+check_interval: 1s
+track_timeout: 5s
+
+rules:
+  # Loitering Detection
+  loitering:
+    enabled: true
+    max_speed: 0.5        # m/s (slower than walking)
+    min_duration: 30      # seconds
+    radius: 2.0           # meters (area coverage)
+
+  # Intrusion Zones
+  intrusion_zones:
+    - name: "Restricted Area 1"
+      enabled: true
+      type: "sphere"
+      center: [10.0, 5.0, 0.0]  # X, Y, Z
+      radius: 5.0                # meters
+
+    - name: "Server Room"
+      enabled: true
+      type: "box"
+      bounds: [0.0, 0.0, 0.0, 10.0, 10.0, 3.0]  # xmin, ymin, zmin, xmax, ymax, zmax
+
+    - name: "Parking Lot"
+      enabled: false
+      type: "sphere"
+      center: [50.0, 20.0, 0.0]
+      radius: 15.0
+
+  # Crowd Density
+  crowd_density:
+    enabled: true
+    max_density: 5        # people per m²
+    area_radius: 5.0      # meters
+    min_people: 10        # minimum people to trigger
+
+  # Suspicious Behavior
+  suspicious_behavior:
+    enabled: true
+    max_speed: 5.0        # m/s (running)
+    min_speed: 0.1        # m/s (stopped)
+    erratic_threshold: 0.5  # 0-1 score

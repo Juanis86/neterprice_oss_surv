@@ -1,0 +1,142 @@
+version: '3.8'
+
+services:
+  # ClickHouse - Time-series database for detections, tracks, alerts
+  clickhouse:
+    image: clickhouse/clickhouse-server:23.12-alpine
+    container_name: sentinel-clickhouse
+    ports:
+      - "8123:8123"  # HTTP interface
+      - "9000:9000"  # Native client
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ./storage/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./storage/clickhouse/config.xml:/etc/clickhouse-server/config.d/custom.xml:ro
+    environment:
+      CLICKHOUSE_DB: sentinel
+      CLICKHOUSE_USER: sentinel
+      CLICKHOUSE_PASSWORD: sentinel123
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    networks:
+      - sentinel
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+        reservations:
+          cpus: '1'
+          memory: 2G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  # MinIO - S3-compatible object storage for video clips
+  minio:
+    image: minio/minio:RELEASE.2024-01-16T16-07-38Z
+    container_name: sentinel-minio
+    ports:
+      - "9001:9001"  # Console
+      - "9000:9000"  # API
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: sentinel
+      MINIO_ROOT_PASSWORD: sentinel123
+      MINIO_PROMETHEUS_AUTH_TYPE: public
+    command: server /data --console-address ":9001"
+    networks:
+      - sentinel
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '0.5'
+          memory: 1G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # MinIO Client - Create buckets on startup
+  minio-setup:
+    image: minio/mc:RELEASE.2024-01-16T16-06-34Z
+    container_name: sentinel-minio-setup
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+      sleep 10;
+      /usr/bin/mc config host add myminio http://minio:9000 sentinel sentinel123;
+      /usr/bin/mc mb myminio/video-clips --ignore-existing;
+      /usr/bin/mc mb myminio/snapshots --ignore-existing;
+      /usr/bin/mc mb myminio/models --ignore-existing;
+      /usr/bin/mc policy set download myminio/snapshots;
+      echo 'MinIO buckets created successfully';
+      "
+    networks:
+      - sentinel
+
+  # Qdrant - Vector database for ReID embeddings
+  qdrant:
+    image: qdrant/qdrant:v1.7.4
+    container_name: sentinel-qdrant
+    ports:
+      - "6333:6333"  # HTTP API
+      - "6334:6334"  # gRPC API
+    volumes:
+      - qdrant_data:/qdrant/storage
+      - ./storage/qdrant/config.yaml:/qdrant/config/production.yaml:ro
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+      QDRANT__LOG_LEVEL: INFO
+    networks:
+      - sentinel
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6333/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '0.5'
+          memory: 1G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  clickhouse_data:
+    driver: local
+  minio_data:
+    driver: local
+  qdrant_data:
+    driver: local
+
+networks:
+  sentinel:
+    external: true

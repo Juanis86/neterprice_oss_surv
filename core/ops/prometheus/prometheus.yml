@@ -1,0 +1,99 @@
+# Prometheus Configuration for Sentinel
+# =======================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'site0'
+    environment: 'staging'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager:9093
+
+# Load rules
+rule_files:
+  - 'alerts/*.yml'
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # NATS JetStream
+  - job_name: 'nats'
+    static_configs:
+      - targets: ['nats:8222']
+    metrics_path: '/varz'
+    scrape_interval: 10s
+
+  # ClickHouse
+  - job_name: 'clickhouse'
+    static_configs:
+      - targets: ['clickhouse:9363']
+
+  # MinIO
+  - job_name: 'minio'
+    metrics_path: /minio/v2/metrics/cluster
+    scheme: http
+    static_configs:
+      - targets: ['minio:9000']
+
+  # Qdrant
+  - job_name: 'qdrant'
+    static_configs:
+      - targets: ['qdrant:6333']
+    metrics_path: '/metrics'
+
+  # Alert Engine (TODO: implementar)
+  - job_name: 'alert_engine'
+    static_configs:
+      - targets: ['alert_engine:9091']
+    scrape_interval: 10s
+
+  # Federation Manager (TODO: implementar)
+  - job_name: 'federation'
+    static_configs:
+      - targets: ['federation:9092']
+
+  # API Gateway (TODO: implementar)
+  - job_name: 'api_gateway'
+    static_configs:
+      - targets: ['api_gateway:9093']
+
+  # Edge nodes (discovered via NATS health messages)
+  # Will be configured via Prometheus service discovery
+  - job_name: 'edge_hailo'
+    honor_labels: true
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: federation:9092  # Proxy through federation
+    # TODO: Implement SD via NATS
+
+  - job_name: 'edge_jetson'
+    honor_labels: true
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: federation:9092
+    # TODO: Implement SD via NATS
+
+# Remote write (optional: for long-term storage)
+# remote_write:
+#   - url: http://victoriametrics:8428/api/v1/write
+#     queue_config:
+#       max_samples_per_send: 10000
+#       capacity: 20000

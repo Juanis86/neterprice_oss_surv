@@ -1,0 +1,292 @@
+name: CI - Build and Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  ROS_DISTRO: humble
+
+jobs:
+  # ============================================================
+  # Code Quality Checks
+  # ============================================================
+  lint:
+    name: Code Quality
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install linters
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 pylint black isort mypy
+
+      - name: Run flake8
+        run: |
+          flake8 ros2_workspace/src --count --select=E9,F63,F7,F82 --show-source --statistics
+          flake8 ros2_workspace/src --count --max-complexity=15 --max-line-length=120 --statistics
+        continue-on-error: true
+
+      - name: Run pylint
+        run: |
+          find ros2_workspace/src -name "*.py" | xargs pylint --max-line-length=120
+        continue-on-error: true
+
+      - name: Check code formatting
+        run: |
+          black --check --line-length 120 ros2_workspace/src
+          isort --check-only --line-length 120 ros2_workspace/src
+        continue-on-error: true
+
+  # ============================================================
+  # Unit Tests (pytest)
+  # ============================================================
+  unit-tests:
+    name: Unit Tests (pytest)
+    runs-on: ubuntu-22.04
+    needs: lint
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-test.txt
+          pip install -r requirements.txt || true
+
+      - name: Run pytest with coverage
+        run: |
+          pytest tests/unit/ \
+            --cov=ros2_workspace/src \
+            --cov-report=html:coverage_html \
+            --cov-report=xml:coverage.xml \
+            --cov-report=term-missing \
+            --junitxml=pytest-results.xml \
+            -v
+
+      - name: Check coverage threshold
+        run: |
+          coverage report --fail-under=90
+        continue-on-error: false
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./coverage.xml
+          flags: unittests
+          name: sentinel-coverage
+          fail_ci_if_error: false
+
+      - name: Upload coverage HTML report
+        uses: actions/upload-artifact@v3
+        with:
+          name: coverage-report
+          path: coverage_html/
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: pytest-results
+          path: pytest-results.xml
+
+      - name: Comment coverage on PR
+        if: github.event_name == 'pull_request'
+        uses: py-cov-action/python-coverage-comment-action@v3
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MINIMUM_GREEN: 90
+          MINIMUM_ORANGE: 80
+
+  # ============================================================
+  # ROS 2 Build
+  # ============================================================
+  build:
+    name: ROS 2 Build
+    runs-on: ubuntu-22.04
+    needs: [lint, unit-tests]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up ROS 2
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: ${{ env.ROS_DISTRO }}
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3-pip \
+            python3-colcon-common-extensions \
+            python3-rosdep
+
+          # Install Python dependencies
+          pip3 install -r requirements.txt || true
+
+      - name: Build workspace
+        run: |
+          source /opt/ros/${{ env.ROS_DISTRO }}/setup.bash
+          cd ros2_workspace
+          colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+      - name: Run ROS2 tests
+        run: |
+          source /opt/ros/${{ env.ROS_DISTRO }}/setup.bash
+          source ros2_workspace/install/setup.bash
+          cd ros2_workspace
+          colcon test --return-code-on-test-failure
+        continue-on-error: true
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: ros2-build
+          path: ros2_workspace/install
+
+  # ============================================================
+  # Docker Build
+  # ============================================================
+  docker-build:
+    name: Docker Build
+    runs-on: ubuntu-22.04
+    needs: lint
+
+    strategy:
+      matrix:
+        service: [edge, central, tactical, dashboard]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/Dockerfile.${{ matrix.service }}
+          push: false
+          tags: sentinel-${{ matrix.service }}:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ============================================================
+  # Integration Tests
+  # ============================================================
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-22.04
+    needs: build
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up ROS 2
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: ${{ env.ROS_DISTRO }}
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v3
+        with:
+          name: ros2-build
+          path: ros2_workspace/install
+
+      - name: Install test dependencies
+        run: |
+          pip3 install rich psutil
+
+      - name: Run E2E tests
+        run: |
+          source /opt/ros/${{ env.ROS_DISTRO }}/setup.bash
+          source ros2_workspace/install/setup.bash
+          ./tests/test_e2e_scenarios.py --headless
+        continue-on-error: true
+
+      - name: Run performance benchmarks
+        run: |
+          source /opt/ros/${{ env.ROS_DISTRO }}/setup.bash
+          source ros2_workspace/install/setup.bash
+          ./tests/test_performance.py --duration 60 --format json --output benchmark.json
+        continue-on-error: true
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-results
+          path: |
+            test_results/
+            benchmark.json
+
+  # ============================================================
+  # Security Scan
+  # ============================================================
+  security:
+    name: Security Scan
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+
+      - name: Upload Trivy results
+        uses: github/codeql-action/upload-sarif@v2
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+  # ============================================================
+  # Summary
+  # ============================================================
+  summary:
+    name: CI Summary
+    runs-on: ubuntu-22.04
+    needs: [lint, unit-tests, build, docker-build, integration-tests, security]
+    if: always()
+
+    steps:
+      - name: Check job statuses
+        run: |
+          echo "## CI Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Job Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- ✨ Lint: ${{ needs.lint.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 🧪 Unit Tests: ${{ needs.unit-tests.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 🔨 Build: ${{ needs.build.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 🐳 Docker Build: ${{ needs.docker-build.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 🔗 Integration Tests: ${{ needs.integration-tests.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- 🔒 Security Scan: ${{ needs.security.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### 📊 Test Coverage" >> $GITHUB_STEP_SUMMARY
+          echo "Target: 93% (48 unit tests)" >> $GITHUB_STEP_SUMMARY

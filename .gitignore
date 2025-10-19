@@ -1,0 +1,270 @@
+# ============================================================================
+# SENTINEL Production .gitignore
+# ============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+venv/
+env/
+ENV/
+.venv
+
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# ROS2
+install/
+build/
+log/
+*.bag
+*.db3
+
+# Docker
+.env
+.env.local
+docker-compose.override.yml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+*.out
+*.err
+
+# Data & Media
+*.mp4
+*.avi
+*.mkv
+*.mov
+*.flv
+*.bag
+*.h264
+*.h265
+data/
+datasets/
+videos/
+*.weights
+*.pt
+*.pth
+*.onnx
+*.tflite
+models/*.pth
+models/*.weights
+models/*.onnx
+!models/.gitkeep
+
+# Credentials & Secrets
+*.key
+*.pem
+*.crt
+*.p12
+credentials.json
+secrets.yaml
+.secrets/
+*.env.prod
+*.env.production
+
+# Cache
+.cache/
+*.cache
+tmp/
+temp/
+*.tmp
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+Thumbs.db
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Backup files
+*.bak
+*.backup
+*~
+*.orig
+
+# Redis & PostgreSQL data
+redis_data/
+postgres_data/
+*.rdb
+*.aof
+
+# Monitoring
+prometheus_data/
+grafana_data/
+
+# Test outputs
+test_output/
+test_results/
+screenshots/
+coverage/
+
+# Temporary docker compose files
+docker-compose.*.tmp.yml
+docker-compose.temp.yml
+
+# ROS2 build artifacts
+ros2_workspace/build/
+ros2_workspace/install/
+ros2_workspace/log/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*~
+
+# Training checkpoints & data (large files)
+training/data/
+training/checkpoints/
+training/logs/
+
+# Rust build artifacts
+rust_workspace/target/
+rust_workspace/build/
+rust_workspace/install/
+rust_workspace/log/
+sentinel_rust_utils/target/
+
+# Benchmark results (keep .py, exclude large data)
+benchmarks/*.json
+benchmarks/results/
+
+# Test coverage
+.coverage
+coverage.xml
+htmlcov/
+.gocache/
+
+# ============================================================================
+# PROJECT-SPECIFIC EXCLUSIONS
+# ============================================================================
+
+# Unity3D
+ui/unity_dashboard/Library/
+ui/unity_dashboard/Temp/
+ui/unity_dashboard/Obj/
+ui/unity_dashboard/Build/
+ui/unity_dashboard/Builds/
+ui/unity_dashboard/Logs/
+ui/unity_dashboard/UserSettings/
+ui/unity_dashboard/MemoryCaptures/
+ui/unity_dashboard/*.apk
+ui/unity_dashboard/*.aab
+ui/unity_dashboard/*.x86_64
+ui/unity_dashboard/*_Data/
+ui/unity_dashboard/*_BurstDebugInformation_DoNotShip/
+ui/unity_dashboard/mono_crash*.blob
+ui/unity_dashboard/*_backup_*.unity
+ui/unity_dashboard/sysinfo.txt
+ui/unity_dashboard/crashlytics-build.properties
+
+# Development documentation (temporary notes)
+ANALYTIC_EVENTS_CATALOG.md
+ARCHITECTURE_ANALYSIS_EVENTS.md
+COMPILAR_UNITY_DASHBOARD.md
+CONEXION_UNITY.md
+DASHBOARD_ACTUALIZADO.md
+ESTADO_ACTUAL_UNITY.md
+FASE_5_COMPLETADA.md
+GUIA_CONEXION_UNITY_BACKEND.md
+IMPLEMENTACION_COMPLETADA.md
+MIGRATION_INVENTORY.md
+MODO_ONLINE.md
+OPTIMIZATION_STRATEGY.md
+PRODUCTION_DEPLOYMENT.md
+RESUMEN_FINAL_SISTEMA.md
+RTSP_IMPLEMENTADO.md
+TEST_RTX3060.md
+WEBRTC_SOLUTION.md
+WEBRTC_UNITY_SETUP.md
+
+# Development scripts
+launch_*.sh
+build_unity_dashboard.sh
+cleanup.sh
+start_sentinel_dev.sh
+start_sentinel_simple.sh
+start_rtsp_cameras.sh
+verify_implementation.sh
+
+# Go modules (generated)
+go.sum
+
+# Temporary test files
+test.jpg
+test_publish.go
+
+# Services directory (if it's generated/temporary)
+services/
+
+# PyTorch wheels (large downloads)
+core/detection_engine/pytorch_wheels/
+core/detection_engine/pytorch_wheels_cpu/
+# Go build cache
+.gocache/
+# Python virtual environments
+venv_gateway/

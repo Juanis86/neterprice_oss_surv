@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+package sentinel.v1;
+
+option go_package = "github.com/sentinel/contracts/gen/go";
+
+import "frame_key.proto";
+import "google/protobuf/timestamp.proto";
+
+// Alert: Alerta de amenaza/evento
+// Publicado por: alert_engine (Level 2)
+// Subject NATS: events.alert.<site_id>
+message Alert {
+  // Identificador del frame que disparó la alerta
+  FrameKey key = 1;
+
+  // ID único de la alerta
+  string alert_id = 2;
+
+  // Tipo de alerta
+  enum AlertType {
+    UNKNOWN = 0;
+    FIGHT = 1;
+    THEFT = 2;
+    INTRUSION = 3;
+    LOITERING = 4;
+    FIRE = 5;
+    FALL = 6;
+    WEAPON = 7;
+    VEHICLE_SPEEDING = 8;
+    CROWD_DENSITY = 9;
+    CUSTOM = 100;  // Para plugins WASM
+  }
+  AlertType type = 3;
+
+  // Severidad [0.0, 1.0]
+  // 0.0-0.3: Info
+  // 0.3-0.6: Warning
+  // 0.6-0.8: Alert
+  // 0.8-1.0: Critical
+  float severity = 4;
+
+  // Track ID asociado (si aplica)
+  optional string track_id = 5;
+
+  // Ubicación
+  string zone = 6;  // ID de zona (ej: "parking", "entrance")
+
+  // Posición 3D del evento (metros)
+  optional float X = 7;
+  optional float Y = 8;
+  optional float Z = 9;
+
+  // Descripción humana
+  string description = 10;
+
+  // ID de regla que disparó la alerta
+  string rule_id = 11;
+
+  // Confianza de la decisión [0.0, 1.0]
+  float confidence = 12;
+
+  // Timestamp de la alerta
+  google.protobuf.Timestamp created_at = 13;
+
+  // Acciones recomendadas
+  repeated Action recommended_actions = 14;
+
+  // Evidencia (referencias a video/imágenes)
+  repeated Evidence evidence = 15;
+
+  // Atributos adicionales (extensible)
+  map<string, string> attrs = 16;
+}
+
+// Action: Acción recomendada/ejecutada
+message Action {
+  enum ActionType {
+    NONE = 0;
+    NOTIFY_SECURITY = 1;
+    ACTIVATE_ALARM = 2;
+    RECORD_VIDEO = 3;
+    DISPATCH_GUARD = 4;
+    DISPATCH_DRONE = 5;
+    ACTIVATE_LIGHT = 6;
+    LOCK_DOOR = 7;
+    CUSTOM = 100;
+  }
+  ActionType type = 1;
+
+  // Parámetros de la acción (JSON)
+  string params = 2;
+
+  // Estado de ejecución
+  enum Status {
+    PENDING = 0;
+    IN_PROGRESS = 1;
+    COMPLETED = 2;
+    FAILED = 3;
+  }
+  Status status = 3;
+
+  // Timestamp de ejecución
+  optional google.protobuf.Timestamp executed_at = 4;
+}
+
+// Evidence: Evidencia asociada a la alerta
+message Evidence {
+  enum EvidenceType {
+    IMAGE = 0;
+    VIDEO_CLIP = 1;
+    AUDIO = 2;
+    LOG_ENTRY = 3;
+  }
+  EvidenceType type = 1;
+
+  // URI/Path del recurso (S3, MinIO, etc.)
+  string uri = 2;
+
+  // Metadata
+  map<string, string> metadata = 3;
+}

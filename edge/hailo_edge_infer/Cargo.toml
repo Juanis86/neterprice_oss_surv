@@ -1,0 +1,61 @@
+[package]
+name = "hailo_edge_infer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "hailo_edge_infer"
+path = "src/main.rs"
+
+[dependencies]
+sentinel_contracts = { path = "../pkg/sentinel_contracts" }
+
+# Async runtime
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+
+# NATS
+async-nats = { workspace = true }
+
+# Protobuf
+protobuf = { workspace = true }
+
+# Image processing
+image = { workspace = true }
+ndarray = { workspace = true }
+
+# Video capture (using gstreamer or ffmpeg bindings)
+# Note: In production, this would use HailoRT SDK for Hailo-8 acceleration
+# For now, we'll use a mock/CPU implementation
+gstreamer = "0.23"
+gstreamer-app = "0.23"
+gstreamer-video = "0.23"
+
+# YOLO inference (using ort for ONNX Runtime)
+ort = { version = "2.0", features = ["load-dynamic"] }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Error handling
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Configuration
+serde = { workspace = true }
+serde_json = { workspace = true }
+config = { workspace = true }
+toml = "0.8"
+
+# Time
+chrono = { workspace = true }
+
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# GLib for GStreamer
+glib = "0.20"

@@ -1,0 +1,55 @@
+[workspace]
+members = [
+    "hailo_edge_infer",
+    "jetson_tracker",
+    "map_unit",
+    "edge_agent",
+    "pkg/sentinel_contracts",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+authors = ["Sentinel Team"]
+license = "MIT"
+
+[workspace.dependencies]
+# Protobuf and serialization
+protobuf = "3.7"
+prost = "0.13"
+prost-types = "0.13"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# NATS client
+async-nats = "0.37"
+futures = "0.3"
+
+# Async runtime
+tokio = { version = "1.45", features = ["full"] }
+tokio-stream = "0.1"
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Image processing (for hailo/jetson)
+image = "0.25"
+ndarray = "0.16"
+
+# OpenCV bindings (optional, for advanced processing)
+opencv = { version = "0.92", optional = true }
+
+# Linear algebra for Kalman filter
+nalgebra = "0.33"
+
+# Time handling
+chrono = "0.4"
+
+# Configuration
+config = "0.14"

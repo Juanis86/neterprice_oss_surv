@@ -1,0 +1,11 @@
+[package]
+name = "sentinel_contracts"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+protobuf = { workspace = true }
+serde = { workspace = true }
+chrono = { workspace = true }

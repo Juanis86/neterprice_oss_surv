@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package sentinel.v1;
+
+option go_package = "github.com/sentinel/contracts/gen/go";
+
+import "frame_key.proto";
+
+// Track3D: Track de objeto en 3D con estado de Kalman
+// Publicado por: jetson_tracker (Level 1)
+// Subject NATS: events.track3d.<site_id>.<cam_id>
+message Track3D {
+  // Identificador del frame
+  FrameKey key = 1;
+
+  // ID único del track (persistente entre frames)
+  string track_id = 2;
+
+  // Clase del objeto
+  string cls = 3;
+
+  // Estado Kalman 3D: Posición (metros, coordenadas cámara)
+  float X = 4;
+  float Y = 5;
+  float Z = 6;
+
+  // Estado Kalman 3D: Velocidad (m/s)
+  float Vx = 7;
+  float Vy = 8;
+  float Vz = 9;
+
+  // Covarianza de posición (matriz 3x3 serializada row-major)
+  // [Pxx, Pxy, Pxz, Pyx, Pyy, Pyz, Pzx, Pzy, Pzz]
+  repeated float pos_cov = 10 [packed = true];
+
+  // Similaridad ReID [0.0, 1.0] (opcional)
+  optional float reid_sim = 11;
+
+  // Feature vector ReID (opcional, 512-dim normalizado)
+  repeated float reid_feature = 12 [packed = true];
+
+  // Bounding box 2D actual (píxeles)
+  float bbox_x = 13;
+  float bbox_y = 14;
+  float bbox_w = 15;
+  float bbox_h = 16;
+
+  // Confianza de detección asociada
+  float conf = 17;
+
+  // Estado del track
+  enum TrackStatus {
+    TENTATIVE = 0;  // Nuevo, no confirmado
+    CONFIRMED = 1;  // Confirmado (≥ 3 hits)
+    LOST = 2;       // Perdido (sin detección reciente)
+  }
+  TrackStatus status = 18;
+
+  // Metadata del track
+  uint32 age = 19;             // Frames desde creación
+  uint32 hits = 20;            // Detecciones exitosas
+  uint32 time_since_update = 21; // Frames sin detección
+
+  // Validación de mapa 3D (opcional)
+  optional bool on_ground = 22;
+  optional float dist_to_ground = 23;
+
+  // Atributos adicionales
+  map<string, string> attrs = 24;
+}
+
+// BatchTracks: Lote de tracks
+message BatchTracks {
+  FrameKey key = 1;
+  repeated Track3D tracks = 2;
+
+  uint32 total_count = 3;
+  uint32 confirmed_count = 4;
+}

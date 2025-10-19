@@ -1,0 +1,62 @@
+[package]
+name = "jetson_tracker"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "jetson_tracker"
+path = "src/main.rs"
+
+[dependencies]
+sentinel_contracts = { path = "../pkg/sentinel_contracts" }
+
+# Async runtime
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+
+# NATS
+async-nats = { workspace = true }
+
+# Protobuf
+protobuf = { workspace = true }
+
+# Linear algebra for Kalman filter
+nalgebra = { workspace = true }
+
+# Image processing for ReID
+image = { workspace = true }
+ndarray = { workspace = true }
+
+# ONNX Runtime for ReID model
+ort = { version = "2.0", features = ["load-dynamic"] }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Error handling
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+
+# Configuration
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = "0.8"
+
+# Time
+chrono = { workspace = true }
+
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# Collections
+indexmap = "2.0"
+
+# Hungarian algorithm for assignment
+pathfinding = "4.0"
+
+# Bytes
+bytes = "1.0"

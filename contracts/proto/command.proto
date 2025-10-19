@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package sentinel.v1;
+
+option go_package = "github.com/sentinel/contracts/gen/go";
+
+import "google/protobuf/timestamp.proto";
+
+// Command: Comando enviado a nodos edge/drones
+// Subject NATS:
+//  - cmd.edge.<site_id>.<cam_id>
+//  - cmd.drone.<site_id>.<drone_id>
+message Command {
+  // ID único del comando
+  string cmd_id = 1;
+
+  // Tipo de comando
+  enum CommandType {
+    // Edge commands
+    EDGE_START = 0;
+    EDGE_STOP = 1;
+    EDGE_RESTART = 2;
+    EDGE_UPDATE_CONFIG = 3;
+    EDGE_CAPTURE_FRAME = 4;
+    EDGE_RELOAD_MODEL = 5;
+
+    // Drone commands
+    DRONE_TAKEOFF = 100;
+    DRONE_LAND = 101;
+    DRONE_GOTO = 102;
+    DRONE_PATROL = 103;
+    DRONE_RTH = 104;  // Return to home
+
+    // Custom (WASM plugins)
+    CUSTOM = 1000;
+  }
+  CommandType type = 2;
+
+  // Parámetros del comando (JSON)
+  string params = 3;
+
+  // Prioridad
+  enum Priority {
+    LOW = 0;
+    NORMAL = 1;
+    HIGH = 2;
+    CRITICAL = 3;
+  }
+  Priority priority = 4;
+
+  // Timestamp de creación
+  google.protobuf.Timestamp created_at = 5;
+
+  // Timeout en segundos (opcional)
+  optional uint32 timeout_secs = 6;
+
+  // ID del emisor (para auditoría)
+  string issued_by = 7;
+}
+
+// CommandResponse: Respuesta a comando
+message CommandResponse {
+  // ID del comando original
+  string cmd_id = 1;
+
+  // Estado
+  enum Status {
+    ACCEPTED = 0;
+    IN_PROGRESS = 1;
+    COMPLETED = 2;
+    FAILED = 3;
+    TIMEOUT = 4;
+  }
+  Status status = 2;
+
+  // Resultado (JSON o texto)
+  string result = 3;
+
+  // Error (si failed)
+  optional string error = 4;
+
+  // Timestamp de respuesta
+  google.protobuf.Timestamp ts = 5;
+}

@@ -1,0 +1,109 @@
+version: '3.8'
+
+# Stack RTSP para Unity Dashboard - OPTIMIZADO
+# Incluye: MediaMTX (servidor RTSP) + Snapshot Service (HTTP snapshots)
+
+x-build-defaults: &build-defaults
+  DOCKER_BUILDKIT: 1
+  BUILDKIT_PROGRESS: plain
+
+services:
+  # Servidor RTSP - Sirve video loops
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: sentinel-mediamtx
+    ports:
+      - "8554:8554"   # RTSP
+      - "1935:1935"   # RTMP
+      - "8888:8888"   # HLS
+      - "8889:8889"   # WebRTC
+    volumes:
+      - ../../test_video_rtsp/config/mediamtx.yml:/mediamtx.yml:ro
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 1G
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    restart: unless-stopped
+
+  # Video Feeder - Loop de videos via FFmpeg (OPTIMIZADO)
+  video-feeder:
+    image: linuxserver/ffmpeg:latest
+    container_name: sentinel-video-feeder
+    volumes:
+      - ../../test_video_rtsp/videos:/videos:ro
+    environment:
+      STREAM_NAME: test_stream
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          for video in /videos/*.mp4; do
+            ffmpeg -re -stream_loop 0 -i "$${video}" \
+              -c:v libx264 -preset veryfast -tune zerolatency \
+              -crf 23 -maxrate 2M -bufsize 4M \
+              -g 30 -keyint_min 30 -sc_threshold 0 \
+              -c:a aac -b:a 128k -ar 44100 \
+              -f rtsp -rtsp_transport tcp rtsp://mediamtx:8554/test_stream \
+              || echo 'Stream interrupted, restarting...';
+            sleep 1;
+          done
+        done
+    depends_on:
+      - mediamtx
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 128M
+    restart: unless-stopped
+
+  # Snapshot Service - Captura frames de RTSP y sirve via HTTP
+  snapshot-service:
+    build:
+      context: ../../services/rtsp_snapshot
+      dockerfile: Dockerfile
+      args:
+        <<: *build-defaults
+    image: sentinel/snapshot-service:latest
+    container_name: sentinel-snapshot-service
+    ports:
+      - "9090:9090"
+    environment:
+      PORT: "9090"
+      CAM_01_RTSP: "rtsp://mediamtx:8554/test_stream"
+      CAM_02_RTSP: "rtsp://mediamtx:8554/test_stream"
+      CAM_03_RTSP: "rtsp://mediamtx:8554/test_stream"
+      CAM_04_RTSP: "rtsp://mediamtx:8554/test_stream"
+      SNAPSHOT_QUALITY: "85"
+      SNAPSHOT_WIDTH: "1280"
+      SNAPSHOT_HEIGHT: "720"
+    depends_on:
+      - mediamtx
+      - video-feeder
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:9090/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 128M
+    restart: unless-stopped
+
+networks:
+  default:
+    name: sentinel
+    external: true

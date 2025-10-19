@@ -1,0 +1,305 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # INFRASTRUCTURE
+  # ============================================
+
+  # NATS JetStream - Message Broker
+  nats:
+    image: nats:2.10-alpine
+    container_name: sentinel-nats
+    command:
+      - "--jetstream"
+      - "--store_dir=/data"
+      - "--http_port=8222"
+      - "--server_name=site0-broker"
+    ports:
+      - "4222:4222"   # Client connections
+      - "8222:8222"   # HTTP monitoring
+      - "6222:6222"   # Cluster
+    volumes:
+      - nats_data:/data
+      - ../../core/nats_broker/nats-server.conf:/config/nats-server.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8222/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+  # ClickHouse - Time-series Database
+  clickhouse:
+    image: clickhouse/clickhouse-server:23.8-alpine
+    container_name: sentinel-clickhouse
+    ports:
+      - "8123:8123"   # HTTP
+      - "9000:9000"   # Native protocol
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - ../../core/storage/clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    environment:
+      CLICKHOUSE_DB: sentinel
+      CLICKHOUSE_USER: sentinel
+      CLICKHOUSE_PASSWORD: sentinel_pass_CHANGE_ME
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+  # MinIO - Object Storage
+  minio:
+    image: minio/minio:latest
+    container_name: sentinel-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"   # API
+      - "9001:9001"   # Console
+    volumes:
+      - minio_data:/data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin_CHANGE_ME
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+  # Qdrant - Vector Database
+  qdrant:
+    image: qdrant/qdrant:v1.7.0
+    container_name: sentinel-qdrant
+    ports:
+      - "6333:6333"   # HTTP + gRPC
+      - "6334:6334"   # gRPC only
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+  # ============================================
+  # OBSERVABILITY
+  # ============================================
+
+  # Prometheus - Metrics
+  prometheus:
+    image: prom/prometheus:v2.47.0
+    container_name: sentinel-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    ports:
+      - "9090:9090"
+    volumes:
+      - prometheus_data:/prometheus
+      - ../../core/ops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../../core/ops/prometheus/alerts:/etc/prometheus/alerts:ro
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+  # Grafana - Visualization
+  grafana:
+    image: grafana/grafana:10.1.0
+    container_name: sentinel-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ../../config/grafana:/etc/grafana/provisioning:ro
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin_CHANGE_ME
+      GF_INSTALL_PLUGINS: grafana-clock-panel
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+  # Jaeger - Distributed Tracing
+  jaeger:
+    image: jaegertracing/all-in-one:1.50
+    container_name: sentinel-jaeger
+    ports:
+      - "5775:5775/udp"
+      - "6831:6831/udp"
+      - "6832:6832/udp"
+      - "5778:5778"
+      - "16686:16686"  # UI
+      - "14268:14268"
+      - "14250:14250"
+      - "9411:9411"
+    environment:
+      COLLECTOR_ZIPKIN_HTTP_PORT: 9411
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+  # ============================================
+  # CORE SERVICES
+  # ============================================
+
+  # Alert Engine
+  alert-engine:
+    build:
+      context: ../../core/alert_engine
+      dockerfile: Dockerfile
+    container_name: sentinel-alert-engine
+    environment:
+      NATS_URL: "nats://nats:4222"
+      SITE_ID: "site0"
+    volumes:
+      - ../../core/alert_engine/alert_config.yaml:/app/alert_config.yaml:ro
+    depends_on:
+      nats:
+        condition: service_healthy
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+    command: ["-config", "/app/alert_config.yaml", "-v"]
+
+  # Storage Sink
+  storage-sink:
+    build:
+      context: ../../core/storage_sink
+      dockerfile: Dockerfile
+    container_name: sentinel-storage-sink
+    environment:
+      NATS_URL: "nats://nats:4222"
+      CLICKHOUSE_ADDR: "clickhouse:9000"
+      CLICKHOUSE_DB: "sentinel"
+      CLICKHOUSE_USER: "sentinel"
+      CLICKHOUSE_PASS: "sentinel_pass_CHANGE_ME"
+    depends_on:
+      nats:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+    command: ["-v"]
+
+  # ============================================
+  # UI GATEWAY
+  # ============================================
+
+  # UI Gateway - REST/WebSocket for Unity Dashboard
+  ui-gateway:
+    build:
+      context: ../../ui/gateway
+      dockerfile: Dockerfile
+    container_name: sentinel-ui-gateway
+    ports:
+      - "8765:8765"
+    environment:
+      NATS_URL: "nats://nats:4222"
+      PORT: "8765"
+      ENABLE_TRACING: "true"
+      JAEGER_ENDPOINT: "http://jaeger:14268/api/traces"
+      ENV: "production"
+    depends_on:
+      nats:
+        condition: service_healthy
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8765/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  # ============================================
+  # EDGE COMPONENTS (Examples)
+  # These run on edge devices in production
+  # Included here for testing/demo
+  # ============================================
+
+  # Hailo Edge Infer (Simulated)
+  hailo-edge-infer:
+    build:
+      context: ../../edge/hailo_edge_infer
+      dockerfile: Dockerfile
+    container_name: sentinel-hailo-infer
+    environment:
+      SENTINEL_SITE_ID: "site0"
+      SENTINEL_CAM_ID: "cam01"
+      RTSP_URL: "rtsp://demo.camera/stream"  # Replace with real camera
+      NATS_URL: "nats://nats:4222"
+    volumes:
+      - /dev/video0:/dev/video0  # Camera device (if local)
+      - ../../models:/models:ro
+    depends_on:
+      nats:
+        condition: service_healthy
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+    # Uncomment for GPU access
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Jetson Tracker
+  jetson-tracker:
+    build:
+      context: ../../edge/jetson_tracker
+      dockerfile: Dockerfile
+    container_name: sentinel-jetson-tracker
+    environment:
+      SENTINEL_SITE_ID: "site0"
+      SENTINEL_CAM_ID: "cam01"
+      NATS_URL: "nats://nats:4222"
+    command:
+      - "--site-id=site0"
+      - "--cam-id=cam01"
+      - "--nats-url=nats://nats:4222"
+      - "--intrinsics=800,800,640,360"  # fx,fy,cx,cy
+      - "--fps=30"
+    volumes:
+      - ../../models:/models:ro
+    depends_on:
+      nats:
+        condition: service_healthy
+    networks:
+      - sentinel-net
+    restart: unless-stopped
+
+# ============================================
+# NETWORKS
+# ============================================
+networks:
+  sentinel-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+# ============================================
+# VOLUMES
+# ============================================
+volumes:
+  nats_data:
+  clickhouse_data:
+  minio_data:
+  qdrant_data:
+  prometheus_data:
+  grafana_data:

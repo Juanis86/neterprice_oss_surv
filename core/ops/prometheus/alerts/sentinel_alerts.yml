@@ -1,0 +1,205 @@
+# Sentinel Alert Rules for Prometheus
+# ====================================
+
+groups:
+  - name: sentinel_edge
+    interval: 30s
+    rules:
+      # FPS degradation
+      - alert: EdgeIngestFPSLow
+        expr: sentinel_ingest_fps < 15
+        for: 30s
+        labels:
+          severity: warning
+          component: edge
+        annotations:
+          summary: "Edge ingest FPS low on {{ $labels.node_id }}"
+          description: "FPS is {{ $value }} (threshold: 15)"
+
+      - alert: EdgeIngestFPSCritical
+        expr: sentinel_ingest_fps < 10
+        for: 1m
+        labels:
+          severity: critical
+          component: edge
+        annotations:
+          summary: "Edge ingest FPS critical on {{ $labels.node_id }}"
+          description: "FPS is {{ $value }} (threshold: 10)"
+
+      # Latency issues
+      - alert: EdgeLatencyHigh
+        expr: histogram_quantile(0.95, rate(sentinel_latency_ms_bucket[1m])) > 300
+        for: 2m
+        labels:
+          severity: warning
+          component: edge
+        annotations:
+          summary: "High latency on {{ $labels.node_id }}"
+          description: "P95 latency is {{ $value }}ms (threshold: 300ms)"
+
+      # Node offline
+      - alert: EdgeNodeOffline
+        expr: up{job=~"edge_.*"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: edge
+        annotations:
+          summary: "Edge node {{ $labels.instance }} is offline"
+          description: "Node has been down for 1 minute"
+
+  - name: sentinel_tracking
+    interval: 30s
+    rules:
+      # Tracking metrics
+      - alert: TrackIDSwitchesHigh
+        expr: rate(sentinel_track_id_switches_total[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+          component: tracking
+        annotations:
+          summary: "High ID switch rate on {{ $labels.cam_id }}"
+          description: "ID switches: {{ $value }}/s (threshold: 0.1/s)"
+
+      # MOTA degradation
+      - alert: TrackingMOTALow
+        expr: sentinel_tracking_mota < 0.7
+        for: 5m
+        labels:
+          severity: warning
+          component: tracking
+        annotations:
+          summary: "Low MOTA on {{ $labels.cam_id }}"
+          description: "MOTA is {{ $value }} (threshold: 0.7)"
+
+  - name: sentinel_nats
+    interval: 30s
+    rules:
+      # NATS backlog
+      - alert: NATSBacklogHigh
+        expr: nats_jetstream_stream_messages{stream=~"events.*"} > 1000
+        for: 1m
+        labels:
+          severity: warning
+          component: nats
+        annotations:
+          summary: "NATS stream {{ $labels.stream }} has high backlog"
+          description: "{{ $value }} messages pending"
+
+      - alert: NATSBacklogCritical
+        expr: nats_jetstream_stream_messages{stream=~"events.*"} > 10000
+        for: 2m
+        labels:
+          severity: critical
+          component: nats
+        annotations:
+          summary: "NATS stream {{ $labels.stream }} backlog critical"
+          description: "{{ $value }} messages pending (threshold: 10000)"
+
+      # Consumer lag
+      - alert: NATSConsumerLag
+        expr: nats_jetstream_consumer_num_pending > 5000
+        for: 2m
+        labels:
+          severity: warning
+          component: nats
+        annotations:
+          summary: "NATS consumer {{ $labels.consumer }} lagging"
+          description: "{{ $value }} messages pending"
+
+  - name: sentinel_alerts
+    interval: 30s
+    rules:
+      # Alert engine latency
+      - alert: AlertEngineDecisionSlow
+        expr: histogram_quantile(0.95, rate(sentinel_agent_decision_latency_ms_bucket[1m])) > 300
+        for: 2m
+        labels:
+          severity: warning
+          component: alert_engine
+        annotations:
+          summary: "Alert engine decision latency high"
+          description: "P95 decision latency: {{ $value }}ms (threshold: 300ms)"
+
+      # Alert rate spike
+      - alert: AlertRateSpike
+        expr: rate(sentinel_alerts_total[1m]) > 1.0
+        for: 2m
+        labels:
+          severity: warning
+          component: alert_engine
+        annotations:
+          summary: "Alert rate spike detected"
+          description: "{{ $value }} alerts/s (threshold: 1.0/s)"
+
+  - name: sentinel_storage
+    interval: 60s
+    rules:
+      # ClickHouse disk usage
+      - alert: ClickHouseDiskFull
+        expr: clickhouse_disk_usage_percent > 85
+        for: 5m
+        labels:
+          severity: critical
+          component: storage
+        annotations:
+          summary: "ClickHouse disk usage critical"
+          description: "Disk usage: {{ $value }}% (threshold: 85%)"
+
+      # MinIO disk usage
+      - alert: MinIODiskFull
+        expr: minio_cluster_disk_free_bytes / minio_cluster_disk_total_bytes < 0.15
+        for: 5m
+        labels:
+          severity: critical
+          component: storage
+        annotations:
+          summary: "MinIO disk usage critical"
+          description: "Free space: {{ $value | humanizePercentage }}"
+
+  - name: sentinel_system
+    interval: 30s
+    rules:
+      # CPU usage
+      - alert: EdgeCPUHigh
+        expr: sentinel_cpu_percent > 90
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High CPU on {{ $labels.node_id }}"
+          description: "CPU usage: {{ $value }}%"
+
+      # Memory usage
+      - alert: EdgeMemoryHigh
+        expr: sentinel_mem_mb / sentinel_mem_total_mb > 0.90
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High memory on {{ $labels.node_id }}"
+          description: "Memory usage: {{ $value | humanizePercentage }}"
+
+      # GPU temperature
+      - alert: EdgeGPUTempHigh
+        expr: sentinel_gpu_temp_c > 80
+        for: 2m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High GPU temperature on {{ $labels.node_id }}"
+          description: "GPU temp: {{ $value }}°C (threshold: 80°C)"
+
+      - alert: EdgeGPUTempCritical
+        expr: sentinel_gpu_temp_c > 90
+        for: 1m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "Critical GPU temperature on {{ $labels.node_id }}"
+          description: "GPU temp: {{ $value }}°C (threshold: 90°C)"

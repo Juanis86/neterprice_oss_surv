@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package sentinel.v1;
+
+option go_package = "github.com/sentinel/contracts/gen/go";
+
+import "google/protobuf/timestamp.proto";
+
+// Health: Heartbeat y métricas de salud de nodos
+// Subject NATS: health.<node_id>
+message Health {
+  // ID del nodo (ej: "hailo_cam_001", "jetson_tracker_site0")
+  string node_id = 1;
+
+  // Tipo de nodo
+  enum NodeType {
+    HAILO_INFER = 0;
+    JETSON_TRACKER = 1;
+    EDGE_AGENT = 2;
+    ALERT_ENGINE = 3;
+    FEDERATION = 4;
+    API_GATEWAY = 5;
+    NATS_BROKER = 6;
+  }
+  NodeType node_type = 2;
+
+  // Estado
+  enum Status {
+    HEALTHY = 0;
+    DEGRADED = 1;
+    UNHEALTHY = 2;
+    OFFLINE = 3;
+  }
+  Status status = 3;
+
+  // Timestamp del heartbeat
+  google.protobuf.Timestamp ts = 4;
+
+  // Uptime en segundos
+  uint64 uptime_secs = 5;
+
+  // Métricas específicas del nodo
+  map<string, float> metrics = 6;
+
+  // Ejemplos de métricas:
+  // - "fps": 27.3
+  // - "cpu_percent": 45.2
+  // - "gpu_percent": 78.5
+  // - "mem_mb": 2048.0
+  // - "temp_c": 62.5
+  // - "latency_ms": 95.3
+
+  // Metadata adicional
+  map<string, string> metadata = 7;
+
+  // Versión del software
+  string version = 8;
+}
+
+// NodeRegistry: Registro de nodo en el sistema
+// Usado por federation manager
+message NodeRegistry {
+  // ID del nodo
+  string node_id = 1;
+
+  // Tipo
+  Health.NodeType node_type = 2;
+
+  // Endpoint (gRPC, HTTP, etc.)
+  string endpoint = 3;
+
+  // Capabilities
+  repeated string capabilities = 4;
+
+  // Timestamp de registro
+  google.protobuf.Timestamp registered_at = 5;
+
+  // Último heartbeat visto
+  google.protobuf.Timestamp last_seen = 6;
+}

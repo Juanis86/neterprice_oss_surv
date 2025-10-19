@@ -1,0 +1,12 @@
+redis_url: "redis://redis:6379"
+
+cameras:
+  - camera_id: "cam_01"
+    source_uri: "rtsp://sentinel-mediamtx:8554/test_stream"
+    gps_lat: 40.416775
+    gps_lon: -3.703790
+    width: 640
+    height: 480
+    fps: 10
+    jpeg_quality: 80
+    keyframe_threshold: 0.90

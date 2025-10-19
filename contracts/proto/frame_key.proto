@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package sentinel.v1;
+
+option go_package = "github.com/sentinel/contracts/gen/go";
+
+// FrameKey: Identificador único de frame
+// Usado como clave primaria en todos los mensajes
+message FrameKey {
+  // ID del sitio (ej: "site0", "warehouse_a")
+  string site_id = 1;
+
+  // ID de la cámara (ej: "cam_entrance_001")
+  string cam_id = 2;
+
+  // Timestamp en milisegundos desde epoch
+  int64 ts_ms = 3;
+
+  // Número de secuencia (opcional, para ordenamiento)
+  uint64 seq = 4;
+}

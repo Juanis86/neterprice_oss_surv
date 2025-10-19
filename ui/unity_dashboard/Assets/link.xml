@@ -1,0 +1,5 @@
+<linker>
+  <assembly fullname="Unity.WebRTC">
+    <type fullname="Unity.WebRTC.WebRTC" preserve="all" />
+  </assembly>
+</linker>

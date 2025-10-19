@@ -1,0 +1,43 @@
+# Rust build artifacts
+target/
+**/*.rs.bk
+*.pdb
+
+# Cargo
+Cargo.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+docs/
+README*
+
+# Testing
+tests/
+*.test
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Keep src and Cargo.toml
+!src/
+!Cargo.toml
+!Cargo.lock

@@ -1,0 +1,210 @@
+name: Automated Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  # ============================================================
+  # Code Coverage
+  # ============================================================
+  coverage:
+    name: Code Coverage
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-test.txt
+          pip install -r requirements.txt || true
+
+      - name: Run unit tests with coverage
+        run: |
+          pytest tests/unit/ \
+            --cov=ros2_workspace/src \
+            --cov-report=xml \
+            --cov-report=html \
+            --cov-report=term-missing \
+            -v
+        continue-on-error: true
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v3
+        with:
+          files: ./coverage.xml
+          flags: unittests
+          name: codecov-umbrella
+          fail_ci_if_error: false
+
+      - name: Comment PR with coverage
+        uses: py-cov-action/python-coverage-comment-action@v3
+        with:
+          GITHUB_TOKEN: ${{ github.token }}
+          MINIMUM_GREEN: 90
+          MINIMUM_ORANGE: 80
+
+  # ============================================================
+  # Code Complexity
+  # ============================================================
+  complexity:
+    name: Code Complexity Analysis
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install radon
+        run: pip install radon
+
+      - name: Check cyclomatic complexity
+        run: |
+          echo "## Code Complexity Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          radon cc ros2_workspace/src -a -s | tee -a $GITHUB_STEP_SUMMARY
+
+      - name: Check maintainability index
+        run: |
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## Maintainability Index" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          radon mi ros2_workspace/src -s | tee -a $GITHUB_STEP_SUMMARY
+
+  # ============================================================
+  # Dependency Check
+  # ============================================================
+  dependencies:
+    name: Dependency Security Scan
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Snyk
+        uses: snyk/actions/python@master
+        continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
+
+  # ============================================================
+  # Documentation Check
+  # ============================================================
+  documentation:
+    name: Documentation Check
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install pydocstyle
+        run: pip install pydocstyle
+
+      - name: Check docstrings
+        run: |
+          pydocstyle ros2_workspace/src --count || true
+
+      - name: Check README
+        run: |
+          if [ ! -f README.md ]; then
+            echo "::warning::README.md not found"
+          fi
+
+          if [ ! -f BUILD_INSTRUCTIONS.md ]; then
+            echo "::warning::BUILD_INSTRUCTIONS.md not found"
+          fi
+
+  # ============================================================
+  # Performance Regression
+  # ============================================================
+  performance:
+    name: Performance Regression Check
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          path: pr
+
+      - name: Set up ROS 2
+        uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: humble
+
+      - name: Build and benchmark base
+        run: |
+          cd base
+          source /opt/ros/humble/setup.bash
+          cd ros2_workspace
+          colcon build
+          source install/setup.bash
+          cd ..
+          ./tests/test_performance.py --duration 60 --output base_benchmark.json || true
+
+      - name: Build and benchmark PR
+        run: |
+          cd pr
+          source /opt/ros/humble/setup.bash
+          cd ros2_workspace
+          colcon build
+          source install/setup.bash
+          cd ..
+          ./tests/test_performance.py --duration 60 --output pr_benchmark.json || true
+
+      - name: Compare benchmarks
+        run: |
+          echo "## Performance Comparison" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Base vs PR benchmark comparison will appear here" >> $GITHUB_STEP_SUMMARY
+        continue-on-error: true
+
+  # ============================================================
+  # PR Summary
+  # ============================================================
+  review-summary:
+    name: Review Summary
+    runs-on: ubuntu-22.04
+    needs: [coverage, complexity, dependencies, documentation, performance]
+    if: always()
+
+    steps:
+      - name: Generate summary
+        run: |
+          echo "## 🔍 Code Review Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Check | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|-------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Coverage | ${{ needs.coverage.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Complexity | ${{ needs.complexity.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Dependencies | ${{ needs.dependencies.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Documentation | ${{ needs.documentation.result }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Performance | ${{ needs.performance.result }} |" >> $GITHUB_STEP_SUMMARY

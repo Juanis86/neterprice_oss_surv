@@ -1,0 +1,94 @@
+name: CD - Deploy to Production
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to deploy (e.g., v1.0.0)'
+        required: true
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://sentinel.example.com
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.version || github.ref }}
+
+      - name: Validate version tag
+        run: |
+          VERSION=${{ github.event.inputs.version || github.ref_name }}
+          if [[ ! $VERSION =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version format: $VERSION"
+            exit 1
+          fi
+
+      - name: Create backup
+        env:
+          PROD_HOST: ${{ secrets.PROD_HOST }}
+          PROD_USER: ${{ secrets.PROD_USER }}
+        run: |
+          ssh $PROD_USER@$PROD_HOST << 'EOF'
+            cd /opt/sentinel
+            docker-compose -f deployment/central_server/docker/docker-compose.prod.yml exec -T postgres pg_dump -U sentinel > backup_$(date +%Y%m%d_%H%M%S).sql
+          EOF
+
+      - name: Deploy to production
+        env:
+          PROD_HOST: ${{ secrets.PROD_HOST }}
+          PROD_USER: ${{ secrets.PROD_USER }}
+          VERSION: ${{ github.event.inputs.version || github.ref_name }}
+        run: |
+          ssh $PROD_USER@$PROD_HOST << EOF
+            cd /opt/sentinel
+            git fetch --tags
+            git checkout $VERSION
+
+            # Pull versioned images
+            export IMAGE_TAG=$VERSION
+            docker-compose -f deployment/central_server/docker/docker-compose.prod.yml pull
+
+            # Zero-downtime deployment
+            docker-compose -f deployment/central_server/docker/docker-compose.prod.yml up -d --no-deps --build
+
+            # Health check
+            sleep 15
+            curl -f http://localhost:8000/healthz || exit 1
+          EOF
+
+      - name: Run smoke tests
+        env:
+          PROD_HOST: ${{ secrets.PROD_HOST }}
+        run: |
+          curl -f https://sentinel.example.com/healthz
+          curl -f https://sentinel.example.com/metrics
+
+      - name: Rollback on failure
+        if: failure()
+        env:
+          PROD_HOST: ${{ secrets.PROD_HOST }}
+          PROD_USER: ${{ secrets.PROD_USER }}
+        run: |
+          ssh $PROD_USER@$PROD_HOST << 'EOF'
+            cd /opt/sentinel
+            docker-compose -f deployment/central_server/docker/docker-compose.prod.yml down
+            git checkout main
+            docker-compose -f deployment/central_server/docker/docker-compose.prod.yml up -d
+          EOF
+
+      - name: Notify team
+        if: always()
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          text: 'Production deployment ${{ github.event.inputs.version || github.ref_name }}: ${{ job.status }}'
+          webhook_url: ${{ secrets.SLACK_WEBHOOK }}

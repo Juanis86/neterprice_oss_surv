@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package sentinel.v1;
+
+import "frame_key.proto";
+
+// Detection: Detección de objeto en un frame
+// Publicado por: hailo_edge_infer (Level 0)
+// Subject NATS: events.detection.<site_id>.<cam_id>
+message Detection {
+  // Identificador del frame
+  FrameKey key = 1;
+
+  // ID único de la detección en este frame
+  string detection_id = 2;
+
+  // Clase del objeto (person, vehicle, etc.)
+  string cls = 3;
+
+  // Confianza [0.0, 1.0]
+  float conf = 4;
+
+  // Bounding box 2D en píxeles
+  // (x, y) = top-left corner
+  // (w, h) = width, height
+  float x = 5;
+  float y = 6;
+  float w = 7;
+  float h = 8;
+
+  // Posición 3D en metros (opcional, si hay depth map)
+  // Sistema de coordenadas: cámara local
+  // X = lateral (right+), Y = vertical (up+), Z = depth (forward+)
+  optional float x_3d = 9;
+  optional float y_3d = 10;
+  optional float z_3d = 11;
+
+  // Dimensiones 3D estimadas (opcional)
+  optional float width_m = 12;   // Ancho real estimado
+  optional float height_m = 13;  // Alto real estimado
+  optional float depth_m = 14;   // Profundidad estimada
+
+  // Atributos adicionales (extensible)
+  map<string, string> attrs = 15;
+}
+
+// BatchDetections: Lote de detecciones para reducir overhead
+message BatchDetections {
+  FrameKey key = 1;
+  repeated Detection detections = 2;
+
+  // Metadatos del batch
+  uint32 total_count = 3;
+  float fps = 4;
+}

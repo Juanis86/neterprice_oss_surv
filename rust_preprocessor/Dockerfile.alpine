@@ -1,0 +1,25 @@
+# Dockerfile Alpine - Ultra liviano usando binario pre-compilado
+FROM alpine:3.18
+
+# Install GStreamer runtime (versión Alpine - más pequeña)
+RUN apk add --no-cache \
+    gstreamer \
+    gst-plugins-base \
+    gst-plugins-good \
+    gst-plugins-bad \
+    gst-plugins-ugly \
+    gst-libav \
+    gcompat \
+    libgcc \
+    ca-certificates
+
+WORKDIR /app
+
+# Copiar binario pre-compilado
+COPY target/release/sentinel-preprocessor /app/
+
+# Run as non-root
+RUN adduser -D -u 1000 sentinel && chown -R sentinel:sentinel /app
+USER sentinel
+
+ENTRYPOINT ["/app/sentinel-preprocessor"]
